@@ -8,7 +8,6 @@ import type { Project } from "@/data/projects";
 import { FolderRow } from "@/components/folder-row";
 import { WheelCarousel, type WheelCarouselItem, wrapIndex } from "@/components/wheel-carousel";
 import { useMediaQuery } from "@/lib/use-media-query";
-import { NameSpotlight } from "@/components/name-spotlight";
 
 /** The wheel looks empty with only a few names, so the list is repeated */
 const MIN_WHEEL_ITEMS = 8;
@@ -74,12 +73,12 @@ export function Hero({ projects }: { projects: Project[] }) {
       className="relative isolate mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-x-clip px-4 pb-10 sm:px-8 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_minmax(320px,30%)] lg:pb-0"
     >
       <div className="relative flex flex-col">
-        {/* Name: the page title, behind the photo */}
-        <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[1svh]" />
-
-        {/* Intro strip: under the name, left of the photo, above the folders' fan room */}
-        <div className="relative z-30 mt-6 lg:mt-6 lg:max-w-[min(56%,620px)]">
+        {/* Intro: name label, roles and description, above the folders' fan room */}
+        <div className="relative z-30 pt-8 lg:max-w-[min(56%,620px)] lg:pt-[7svh]">
           <div>
+            <h1 id="hero-title" className="mb-3 text-sm font-semibold tracking-wide text-flag uppercase">
+              Eugene Chivurayise
+            </h1>
             <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
               {ROLES.map((role, i) => (
                 <Fragment key={role}>
@@ -104,6 +103,14 @@ export function Hero({ projects }: { projects: Project[] }) {
           lg it is placed against the whole column, in front of the name.
         */}
         <div className="relative flex min-h-[440px] flex-col lg:static lg:min-h-0 lg:flex-1 lg:pb-4">
+          {/* The name as a faint watermark behind the photo and folders */}
+          <p
+            aria-hidden="true"
+            className="name-lockup name-watermark font-heading pointer-events-none absolute left-0 z-0 select-none text-steel/15"
+          >
+            <span className="name-first block">Eugene</span>
+            <span className="name-last block">Chivurayise</span>
+          </p>
           <div className="pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[60%] lg:right-[2%] lg:h-[88%] lg:w-[48%]">
             <Image
               src="/images/me-cutout.png"
@@ -122,11 +129,11 @@ export function Hero({ projects }: { projects: Project[] }) {
                 projects={projects}
                 activeIndex={active}
                 onActiveChange={handleFolderChange}
-                spacing={isDesktop ? (isShort ? 122 : 175) : 104}
+                spacing={isDesktop ? (isShort ? 145 : 175) : 104}
                 grow={isDesktop ? 0.6 : 0.45}
-                folderScale={isDesktop ? (isShort ? 0.65 : 1) : 0.72}
+                folderScale={isDesktop ? (isShort ? 0.82 : 1) : 0.72}
                 reach={isDesktop ? 3 : 2}
-                className={isDesktop ? (isShort ? "h-[300px]" : "h-[400px]") : "h-[300px]"}
+                className={isDesktop ? (isShort ? "h-[330px]" : "h-[400px]") : "h-[300px]"}
               />
               <div className="relative z-30 mt-1 flex justify-center">
                 <Link

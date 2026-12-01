@@ -166,6 +166,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-lockup-home-desktop.png
 - **Status:** Done
 
+## 1.15 · Name back as a watermark
+- **Area:** Home page
+- **Feedback:** Eugene asked to keep the original idea of the name as a watermark, not a solid headline, and to lay out EUGENE CHIVURAYISE better so the name and text sit well with the background.
+- **Change:** The solid red and navy name block (1.11, 1.14) and its outline spotlight were removed. The full name is now a faint steel-blue watermark, as in the original "EUGENE", set as an equal-width block: EUGENE over CHIVURAYISE at 0.6 of its size. It sits in the open space under the text, behind the photo and the folders, anchored just above the folder row so both lines stay readable. The small red EUGENE CHIVURAYISE label is back above the roles line and is the page title (`h1`). The text moved up to where it started in the original. With that room back, the folders on short laptop screens returned to 82% size (from 65%). Still fits one screen at 1440×900, 1280×720 and 1024×700. With the folders fanned out, the gaps to the text are 167px, 61px and 32px. On phones the watermark sits behind the photo, above the folders.
+- **Why:** The name keeps the soft background character of the original design, while the text, photo and folders stay in front and easy to read.
+- **Files:** `components/hero.tsx`, `app/globals.css`, `components/name-spotlight.tsx` (removed)
+- **Before:** docs/screenshots/after-lockup-home-desktop.png
+- **After:** docs/screenshots/after-watermark-home-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.
