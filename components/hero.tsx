@@ -17,6 +17,8 @@ const ROLES = ["Frontend developer", "Interaction design", "Fontys ICT"];
 
 export function Hero({ projects }: { projects: Project[] }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)", true);
+  // Short laptop screens: smaller folders, so the fanned cards stay clear of the intro text
+  const isShort = useMediaQuery("(max-height: 820px)");
   const count = projects.length;
   const repeats = Math.max(1, Math.ceil(MIN_WHEEL_ITEMS / count));
 
@@ -75,50 +77,8 @@ export function Hero({ projects }: { projects: Project[] }) {
         {/* Name: the page title, behind the photo */}
         <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[2svh]" />
 
-        {/*
-          Photo and folders. On phones the photo stands behind the folders; from
-          lg it is placed against the whole column, in front of the name.
-        */}
-        <div className="relative flex min-h-[440px] flex-col lg:static lg:min-h-0 lg:flex-1">
-          <div className="pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[60%] lg:right-[2%] lg:h-[88%] lg:w-[48%]">
-            <Image
-              src="/images/me-cutout.png"
-              alt="Eugene Chivurayise"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 60vw"
-              className="object-contain object-bottom"
-            />
-          </div>
-
-          {/* Folder row: its cards fan up over the name and photo, never over text */}
-          <div id="work" className="relative z-20 mt-auto scroll-mt-24 lg:mt-0 lg:min-h-[230px] lg:flex-1">
-            <div className="lg:absolute lg:inset-x-0 lg:bottom-0">
-              <FolderRow
-                projects={projects}
-                activeIndex={active}
-                onActiveChange={handleFolderChange}
-                spacing={isDesktop ? 175 : 104}
-                grow={isDesktop ? 0.6 : 0.45}
-                folderScale={isDesktop ? 1 : 0.72}
-                reach={isDesktop ? 3 : 2}
-                className={isDesktop ? "h-[400px]" : "h-[300px]"}
-              />
-              <div className="relative z-30 mt-1 flex justify-center">
-                <Link
-                  href={`/projects/${activeProject.slug}`}
-                  className="font-heading inline-flex min-h-11 items-center gap-2 rounded-full bg-space px-5 py-2 text-lg text-papaya transition-colors hover:bg-flag"
-                >
-                  Open {activeProject.title}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Intro strip: kept left of the photo and below the folders */}
-        <div className="relative z-30 mt-6 grid gap-5 pb-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 lg:mt-3 lg:max-w-[min(56%,620px)] lg:pb-5">
+        {/* Intro strip: under the name, left of the photo, above the folders' fan room */}
+        <div className="relative z-30 mt-6 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 lg:mt-4 lg:max-w-[min(56%,620px)]">
           <div>
             <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
               {ROLES.map((role, i) => (
@@ -163,6 +123,49 @@ export function Hero({ projects }: { projects: Project[] }) {
             </li>
           </ul>
         </div>
+
+        {/*
+          Photo and folders. On phones the photo stands behind the folders; from
+          lg it is placed against the whole column, in front of the name.
+        */}
+        <div className="relative flex min-h-[440px] flex-col lg:static lg:min-h-0 lg:flex-1 lg:pb-4">
+          <div className="pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[60%] lg:right-[2%] lg:h-[88%] lg:w-[48%]">
+            <Image
+              src="/images/me-cutout.png"
+              alt="Eugene Chivurayise"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 60vw"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          {/* Folder row: its cards fan up over the name and photo, never over text */}
+          <div id="work" className="relative z-20 mt-auto scroll-mt-24 lg:mt-0 lg:min-h-[230px] lg:flex-1">
+            <div className="lg:absolute lg:inset-x-0 lg:bottom-0">
+              <FolderRow
+                projects={projects}
+                activeIndex={active}
+                onActiveChange={handleFolderChange}
+                spacing={isDesktop ? (isShort ? 130 : 175) : 104}
+                grow={isDesktop ? 0.6 : 0.45}
+                folderScale={isDesktop ? (isShort ? 0.7 : 1) : 0.72}
+                reach={isDesktop ? 3 : 2}
+                className={isDesktop ? (isShort ? "h-[300px]" : "h-[400px]") : "h-[300px]"}
+              />
+              <div className="relative z-30 mt-1 flex justify-center">
+                <Link
+                  href={`/projects/${activeProject.slug}`}
+                  className="font-heading inline-flex min-h-11 items-center gap-2 rounded-full bg-space px-5 py-2 text-lg text-papaya transition-colors hover:bg-flag"
+                >
+                  Open {activeProject.title}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       {/* Project list */}

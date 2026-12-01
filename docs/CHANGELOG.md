@@ -136,6 +136,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-name-folder-open-desktop.png
 - **Status:** Done
 
+## 1.12 · Intro text above the folders
+- **Area:** Home page
+- **Feedback:** Eugene asked to move the text above the folders.
+- **Change:** The intro strip (roles, red rule, description and links) moved from the bottom of the page to directly under the name. The folder row and the Open button now sit at the bottom, and the folder cards fan up into the space between the folders and the text. On short laptop screens (820px high or less) the folders are drawn at 70% size and the name is a little smaller, so the fanned cards still stop below the text. Measured with the cards fanned out: 50px clear at 1440×900, 7px at 1280×720 and 1px at 1024×700. All three still fit one screen with no scrolling. On phones the order is name, text, then photo and folders.
+- **Why:** The text is read first, straight after the name, and the folders and photo follow as the visual part of the page.
+- **Files:** `components/hero.tsx`, `app/globals.css`
+- **Before:** docs/screenshots/after-name-folder-open-desktop.png
+- **After:** docs/screenshots/after-text-above-folder-open-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

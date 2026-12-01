@@ -137,6 +137,16 @@ body {
   }
 }
 
+@media (min-width: 1024px) and (max-height: 820px) {
+  .name-first {
+    font-size: min(12vw, 15svh);
+  }
+
+  .name-last {
+    font-size: min(9vw, 10svh);
+  }
+}
+
 /*
  * Outline spotlight: the solid name is masked out inside a circle around the
  * cursor and an outlined twin shows through it. --spot-r is registered so the
