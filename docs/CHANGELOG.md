@@ -176,6 +176,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-watermark-home-desktop.png
 - **Status:** Done
 
+## 1.16 · Checked on all screen sizes
+- **Area:** Home page
+- **Feedback:** Eugene asked to optimise the home page for all screens.
+- **Change:** The home page was measured at 14 sizes: phones (360×640, 390×844, 430×932), tablets (768×1024, 1024×768, 1024×1366), laptops (1024×700, 1280×720, 1280×800, 1366×768) and desktops (1440×900, 1536×864, 1920×1080, 2560×1440). Nothing scrolls sideways at any size, and every laptop and desktop size fits one screen. Two fixes came out of it. (1) On very large screens the name watermark grew so big it ran into the project wheel; its size is now capped at 300px, so it stays in the left column. (2) On narrow screens the roles line wrapped with a slash at the start of a line; each slash now stays at the end of the role before it.
+- **Why:** The layout holds up on whatever screen a visitor or assessor uses.
+- **Files:** `app/globals.css`, `components/hero.tsx`
+- **Before:** –
+- **After:** docs/screenshots/after-allscreens-2560.png, docs/screenshots/after-allscreens-phone-se.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

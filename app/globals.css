@@ -147,7 +147,8 @@ body {
 
 @media (min-width: 1024px) {
   .name-lockup {
-    --name-size: min(20vw, 30svh);
+    /* Capped so on very large screens the block stays within the left column */
+    --name-size: min(20vw, 30svh, 300px);
   }
 
   .name-watermark {

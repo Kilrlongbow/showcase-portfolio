@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { FolderRow } from "@/components/folder-row";
@@ -82,15 +82,16 @@ export function Hero({ projects }: { projects: Project[] }) {
               Eugene Chivurayise
             </h1>
             <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
+              {/* Each slash stays at the end of the role before it, so a wrapped line never starts with one */}
               {ROLES.map((role, i) => (
-                <Fragment key={role}>
-                  {i > 0 && (
-                    <span aria-hidden="true" className="text-flag">
+                <span key={role} className="whitespace-nowrap">
+                  {role}
+                  {i < ROLES.length - 1 && (
+                    <span aria-hidden="true" className="ml-2 text-flag">
                       /
                     </span>
                   )}
-                  <span>{role}</span>
-                </Fragment>
+                </span>
               ))}
             </p>
             <hr className="my-2 h-0.5 w-12 border-0 bg-flag" />
