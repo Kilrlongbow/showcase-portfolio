@@ -126,6 +126,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** –
 - **Status:** Done (tested: down → JoinUs → SmartHome, up → JoinUs → HiccupViews → New PR 2, with the folders and Open button following each step)
 
+## 1.11 · Name and intro restructured
+- **Area:** Home page
+- **Feedback:** Most words still overlapped with the folder animations, and the name was not yet how Eugene wanted it. He asked to explore a new structure for this information, inspired by the Elias editorial hero, without losing the folder and wheel scrolling.
+- **Change:** The left side of the home page now has three bands. (1) The name is the page title in giant type: EUGENE in red on the left, CHIVURAYISE in navy on the right, with the photo standing in front of it. This replaces the small red label and the faded background word. (2) The folder row sits below the name, and its cards fan up into open space over the name and photo, never over body text. (3) A bottom strip holds a roles line (Frontend developer / Interaction design / Fontys ICT, with red slashes), a short red rule, the description and the links, kept left of the photo. With a mouse, a circle follows the cursor over the name and shows the letters as outlines (off for touch screens and reduced motion). The folders, project wheel, Open button and scrolling are unchanged. Still fits one screen at 1440×900, 1280×720 and 1024×700. On phones the photo stands behind the folders, and the text follows below.
+- **Why:** Each kind of content has its own zone, so the animations no longer cover text, and the name now leads the page.
+- **Files:** `components/hero.tsx`, `components/name-spotlight.tsx` (new), `app/globals.css`
+- **Before:** docs/screenshots/after-folder-open-desktop.png
+- **After:** docs/screenshots/after-name-folder-open-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

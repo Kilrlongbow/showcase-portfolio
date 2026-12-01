@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { FolderRow } from "@/components/folder-row";
 import { WheelCarousel, type WheelCarouselItem, wrapIndex } from "@/components/wheel-carousel";
 import { useMediaQuery } from "@/lib/use-media-query";
+import { NameSpotlight } from "@/components/name-spotlight";
 
 /** The wheel looks empty with only a few names, so the list is repeated */
 const MIN_WHEEL_ITEMS = 8;
+
+const ROLES = ["Frontend developer", "Interaction design", "Fontys ICT"];
 
 export function Hero({ projects }: { projects: Project[] }) {
   const isDesktop = useMediaQuery("(min-width: 1024px)", true);
@@ -68,25 +71,73 @@ export function Hero({ projects }: { projects: Project[] }) {
       aria-labelledby="hero-title"
       className="relative isolate mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-x-clip px-4 pb-10 sm:px-8 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_minmax(320px,30%)] lg:pb-0"
     >
-      {/* Huge background word */}
-      <p
-        aria-hidden="true"
-        className="font-heading pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none text-center text-[26vw] text-steel/15 lg:text-[19vw]"
-      >
-        Eugene
-      </p>
+      <div className="relative flex flex-col">
+        {/* Name: the page title, behind the photo */}
+        <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[2svh]" />
 
-      <div className="relative flex min-h-[560px] flex-col lg:min-h-0">
-        {/* Intro */}
-        <div className="relative z-30 max-w-md pt-8 lg:pt-[12vh]">
-          <p className="text-sm font-semibold tracking-wide text-flag uppercase">Eugene Chivurayise</p>
-          <h1 id="hero-title" className="font-heading mt-2 text-5xl sm:text-6xl">
-            Frontend Developer
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I build expressive, accessible web experiences with React, TypeScript and thoughtful interaction design.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+        {/*
+          Photo and folders. On phones the photo stands behind the folders; from
+          lg it is placed against the whole column, in front of the name.
+        */}
+        <div className="relative flex min-h-[440px] flex-col lg:static lg:min-h-0 lg:flex-1">
+          <div className="pointer-events-none absolute bottom-0 right-0 z-10 h-full w-[60%] lg:right-[2%] lg:h-[88%] lg:w-[48%]">
+            <Image
+              src="/images/me-cutout.png"
+              alt="Eugene Chivurayise"
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 60vw"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          {/* Folder row: its cards fan up over the name and photo, never over text */}
+          <div id="work" className="relative z-20 mt-auto scroll-mt-24 lg:mt-0 lg:min-h-[230px] lg:flex-1">
+            <div className="lg:absolute lg:inset-x-0 lg:bottom-0">
+              <FolderRow
+                projects={projects}
+                activeIndex={active}
+                onActiveChange={handleFolderChange}
+                spacing={isDesktop ? 175 : 104}
+                grow={isDesktop ? 0.6 : 0.45}
+                folderScale={isDesktop ? 1 : 0.72}
+                reach={isDesktop ? 3 : 2}
+                className={isDesktop ? "h-[400px]" : "h-[300px]"}
+              />
+              <div className="relative z-30 mt-1 flex justify-center">
+                <Link
+                  href={`/projects/${activeProject.slug}`}
+                  className="font-heading inline-flex min-h-11 items-center gap-2 rounded-full bg-space px-5 py-2 text-lg text-papaya transition-colors hover:bg-flag"
+                >
+                  Open {activeProject.title}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Intro strip: kept left of the photo and below the folders */}
+        <div className="relative z-30 mt-6 grid gap-5 pb-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 lg:mt-3 lg:max-w-[min(56%,620px)] lg:pb-5">
+          <div>
+            <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
+              {ROLES.map((role, i) => (
+                <Fragment key={role}>
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-flag">
+                      /
+                    </span>
+                  )}
+                  <span>{role}</span>
+                </Fragment>
+              ))}
+            </p>
+            <hr className="my-2.5 h-0.5 w-12 border-0 bg-flag" />
+            <p className="text-sm leading-relaxed text-muted-foreground xl:text-base">
+              I build expressive, accessible web experiences with React, TypeScript and thoughtful interaction design.
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold sm:flex-col">
             <li>
               <a href="#work" className="underline decoration-flag decoration-2 underline-offset-4 hover:text-flag">
                 View work
@@ -111,41 +162,6 @@ export function Hero({ projects }: { projects: Project[] }) {
               </Link>
             </li>
           </ul>
-        </div>
-
-        {/* Cut-out photo */}
-        <div className="pointer-events-none absolute bottom-0 right-0 z-0 h-[48%] w-[55%] sm:h-[70%] lg:right-[2%] lg:h-[96%] lg:w-[48%]">
-          <Image
-            src="/images/me-cutout.png"
-            alt="Eugene Chivurayise"
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 60vw"
-            className="object-contain object-bottom"
-          />
-        </div>
-
-        {/* Folder row, crossing the photo */}
-        <div id="work" className="relative z-20 mt-auto scroll-mt-24 lg:absolute lg:inset-x-0 lg:top-[min(30%,calc(100%-468px))] lg:mt-0">
-          <FolderRow
-            projects={projects}
-            activeIndex={active}
-            onActiveChange={handleFolderChange}
-            spacing={isDesktop ? 175 : 104}
-            grow={isDesktop ? 0.6 : 0.45}
-            folderScale={isDesktop ? 1 : 0.72}
-            reach={isDesktop ? 3 : 2}
-            className={isDesktop ? "h-[400px]" : "h-[300px]"}
-          />
-          <div className="relative z-30 mt-2 flex justify-center">
-            <Link
-              href={`/projects/${activeProject.slug}`}
-              className="font-heading inline-flex min-h-11 items-center gap-2 rounded-full bg-space px-5 py-2 text-lg text-papaya transition-colors hover:bg-flag"
-            >
-              Open {activeProject.title}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </div>
 
