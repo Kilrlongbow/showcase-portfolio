@@ -114,36 +114,42 @@ body {
 }
 
 /*
- * The giant two-line name on the home page. Sized by both width and height
- * so the home page keeps fitting one screen.
+ * The two-line name on the home page, set as one block: CHIVURAYISE is sized
+ * at 0.6 of EUGENE so both lines are exactly as wide (measured from Barlow
+ * Condensed ExtraBold Italic), with a tight gap between them. --name-size
+ * follows both width and height so the home page keeps fitting one screen.
  */
-.name-first {
-  font-size: 22vw;
-  line-height: 0.82;
+.name-lockup {
+  --name-size: 30vw;
+  width: fit-content;
+  font-size: var(--name-size);
+}
+
+.name-first,
+.name-last {
+  line-height: 0.72;
 }
 
 .name-last {
-  font-size: 15vw;
-  line-height: 0.82;
+  font-size: 0.6em;
+  margin-top: 0.12em;
+}
+
+@media (min-width: 640px) {
+  .name-lockup {
+    --name-size: 20vw;
+  }
 }
 
 @media (min-width: 1024px) {
-  .name-first {
-    font-size: min(11vw, 16svh);
-  }
-
-  .name-last {
-    font-size: min(8.5vw, 11svh);
+  .name-lockup {
+    --name-size: min(12.5vw, 18svh);
   }
 }
 
 @media (min-width: 1024px) and (max-height: 820px) {
-  .name-first {
-    font-size: min(12vw, 13svh);
-  }
-
-  .name-last {
-    font-size: min(9vw, 9svh);
+  .name-lockup {
+    --name-size: min(12.5vw, 15svh);
   }
 }
 

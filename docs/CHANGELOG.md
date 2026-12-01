@@ -156,6 +156,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-footer-folder-open-desktop.png
 - **Status:** Done
 
+## 1.14 · Name set as one block
+- **Area:** Home page
+- **Feedback:** Eugene asked for the last name to fit better, without the big space separating it from the first name, and to look more appealing.
+- **Change:** EUGENE and CHIVURAYISE are now one left-aligned block of equal width. CHIVURAYISE is set at 0.6 of EUGENE's size, which makes both lines exactly as wide (measured from the Barlow Condensed ExtraBold Italic letter widths), and the two lines sit close together. The last name no longer runs behind the photo. The size follows both screen width and height, so the home page still fits one screen at 1440×900, 1280×720 and 1024×700. With the folders fanned out, the gaps to the text are 31px, 37px and 11px. On phones the block fills most of the width.
+- **Why:** The name now reads as one strong unit next to the photo, instead of two words split across the page.
+- **Files:** `app/globals.css`, `components/name-spotlight.tsx`, `components/hero.tsx`
+- **Before:** docs/screenshots/after-footer-folder-open-desktop.png
+- **After:** docs/screenshots/after-lockup-home-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

@@ -65,12 +65,12 @@ export function NameSpotlight({ id, first, last, className }: Props) {
   const lines = (
     <>
       <span className="name-first block text-flag">{first}</span>
-      <span className="name-last block text-right text-space">{last}</span>
+      <span className="name-last block text-space">{last}</span>
     </>
   );
 
   return (
-    <div ref={ref} data-spot="off" className={cn("name-spot grid", spotlight && "is-active", className)}>
+    <div ref={ref} data-spot="off" className={cn("name-spot name-lockup grid", spotlight && "is-active", className)}>
       <h1 id={id} className="name-base font-heading [grid-area:1/1]">
         <span className="sr-only">{`${first} ${last}`}</span>
         <span aria-hidden="true">{lines}</span>

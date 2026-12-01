@@ -78,7 +78,7 @@ export function Hero({ projects }: { projects: Project[] }) {
         <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[1svh]" />
 
         {/* Intro strip: under the name, left of the photo, above the folders' fan room */}
-        <div className="relative z-30 mt-6 lg:mt-3 lg:max-w-[min(56%,620px)]">
+        <div className="relative z-30 mt-6 lg:mt-6 lg:max-w-[min(56%,620px)]">
           <div>
             <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
               {ROLES.map((role, i) => (
