@@ -255,3 +255,23 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **Before:** docs/screenshots/after-projects-hiccupviews-desktop.png
 - **After:** docs/screenshots/after-new-work-projects-krom-studio-desktop.png
 - **Status:** Done
+
+## 2.3 · Navigation letters react to the cursor
+- **Area:** Navigation
+- **Feedback:** Eugene asked for a variable-font cursor-proximity effect in the navigation bar that still matches the site.
+- **Change:** Each nav link is split into letters. As the cursor moves over the nav, letters within 60px of it get heavier (from weight 500 up to 900), fading out with distance. The links keep Barlow Condensed italic capitals, the red hover colour and the red underline on the current page. Barlow Condensed is not a variable font, so the extra weights 500–900 are loaded and each letter steps between them. Screen readers hear the whole word, not separate letters, and the effect is off for visitors who prefer reduced motion.
+- **Why:** The nav gets a small, playful touch that fits the bold type of the site, without changing its layout.
+- **Files:** `components/motion/variable-font-cursor-proximity.tsx` (new), `components/nav.tsx`, `app/layout.tsx`
+- **Before:** docs/screenshots/after-home-desktop.png
+- **After:** docs/screenshots/after-white-nav-hover-desktop.png
+- **Status:** Done
+
+## 6.2 · White background
+- **Area:** Visual design
+- **Feedback:** Eugene asked for a white page background for a cleaner look.
+- **Change:** The page background changed from papaya whip (`#FDF0D5`) to white. The other palette colours, the cream project cards and the folders are unchanged. Text contrast only improves on white, so the project ink colours still pass 4.5:1.
+- **Why:** A white background makes the photo, the folders and the red accents stand out more cleanly.
+- **Files:** `app/globals.css`
+- **Before:** docs/screenshots/after-home-desktop.png
+- **After:** docs/screenshots/after-white-nav-home-desktop.png
+- **Status:** Done
