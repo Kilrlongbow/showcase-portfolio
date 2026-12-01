@@ -186,6 +186,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-allscreens-2560.png, docs/screenshots/after-allscreens-phone-se.png
 - **Status:** Done
 
+## 2.4 · Project grid and easier case-study navigation
+- **Area:** Navigation & project pages
+- **Feedback:** Eugene asked to make the projects overview and the project pages more appealing and easier to navigate, adapting a blog-grid layout.
+- **Change:** *All Projects:* a short header, a full-width divider, then filter buttons (All, UX research, UI & visual design, Interaction & motion, each with a count) that narrow the grid without leaving the page. The projects show in a three-column grid of cards (two on tablets, one on phones). Each card has a 16:9 cover with the folder-colour bar, a meta line (discipline · when), the title in the project's colour with an arrow, and a three-line summary. The whole card is one link; on hover the cover zooms in slightly and the card gets a soft blue tint. *Case studies:* a breadcrumb at the top (← All projects / discipline / project), larger previous/next cards, and a "More projects" section at the end with the next three projects as the same cards, plus "View all". Screen readers hear how many projects a filter shows; zoom and tint are off under reduced motion.
+- **Why:** Visitors can scan all work at a glance, narrow it to what interests them, and always see where they are and where to go next.
+- **Files:** `app/projects/page.tsx`, `app/projects/[slug]/page.tsx`, `components/projects/project-tile.tsx` (new), `components/projects/project-browser.tsx` (new), `components/projects/full-width-divider.tsx` (new)
+- **Before:** –
+- **After:** docs/screenshots/after-grid-projects-desktop.png, docs/screenshots/after-grid-case-bottom.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

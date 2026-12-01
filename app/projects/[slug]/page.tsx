@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getProject, isPlaceholder, projects } from "@/data/projects";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { disciplines, getProject, isPlaceholder, projects } from "@/data/projects";
+import { FullWidthDivider } from "@/components/projects/full-width-divider";
+import { ProjectTile } from "@/components/projects/project-tile";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -32,6 +35,9 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
   const index = projects.indexOf(project);
   const previous = projects[(index - 1 + projects.length) % projects.length]!;
   const next = projects[(index + 1) % projects.length]!;
+  // The other projects, starting with the next one, for the grid at the end
+  const others = Array.from({ length: projects.length - 1 }, (_, i) => projects[(index + 1 + i) % projects.length]!).slice(0, 3);
+  const discipline = disciplines.find((d) => d.id === project.discipline);
 
   return (
     <article className="relative isolate mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
@@ -51,7 +57,31 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
         </p>
       </div>
 
-      <header className="py-12 text-center sm:py-16" style={{ "--folder": project.color } as React.CSSProperties}>
+      {/* Where you are, and the way back to the overview */}
+      <nav aria-label="Breadcrumb" className="pt-6 text-sm">
+        <ol className="flex flex-wrap items-center gap-2 text-muted-foreground">
+          <li>
+            <Link href="/projects" className="inline-flex min-h-11 items-center gap-1.5 hover:text-flag">
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              All projects
+            </Link>
+          </li>
+          {discipline && (
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true">/</span>
+              {discipline.label}
+            </li>
+          )}
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-foreground">
+              {project.title}
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <header className="pt-6 pb-12 text-center sm:pb-16" style={{ "--folder": project.color } as React.CSSProperties}>
         <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl" style={{ color: project.ink }}>
           {project.title}
         </h1>
@@ -103,19 +133,51 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
         ))}
       </div>
 
-      <nav
-        aria-label="More projects"
-        className="mt-16 flex justify-between gap-4 rounded-xl border-t border-border bg-background p-6"
-      >
-        <Link href={`/projects/${previous.slug}`} className="group">
-          <span className="block text-xs font-semibold tracking-wide text-muted-foreground uppercase">Previous</span>
-          <span className="font-heading text-2xl group-hover:text-flag sm:text-3xl">{previous.title}</span>
+      {/* Previous and next, then a grid of other projects to keep exploring */}
+      <nav aria-label="Previous and next project" className="mt-16 grid grid-cols-2 gap-4">
+        <Link
+          href={`/projects/${previous.slug}`}
+          className="group rounded-xl border border-border bg-background p-4 transition-colors hover:border-space sm:p-6 motion-reduce:transition-none"
+        >
+          <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <ArrowLeft aria-hidden="true" className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+            Previous
+          </span>
+          <span className="font-heading mt-1 block text-2xl group-hover:text-flag sm:text-3xl">{previous.title}</span>
         </Link>
-        <Link href={`/projects/${next.slug}`} className="group text-right">
-          <span className="block text-xs font-semibold tracking-wide text-muted-foreground uppercase">Next</span>
-          <span className="font-heading text-2xl group-hover:text-flag sm:text-3xl">{next.title}</span>
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group rounded-xl border border-border bg-background p-4 text-right transition-colors hover:border-space sm:p-6 motion-reduce:transition-none"
+        >
+          <span className="flex items-center justify-end gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            Next
+            <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+          <span className="font-heading mt-1 block text-2xl group-hover:text-flag sm:text-3xl">{next.title}</span>
         </Link>
       </nav>
+
+      {others.length > 0 && (
+        <section aria-labelledby="more-projects" className="mt-16">
+          <div className="flex items-end justify-between gap-4 pb-4">
+            <h2 id="more-projects" className="font-heading text-4xl">
+              More projects
+            </h2>
+            <Link href="/projects" className="inline-flex min-h-11 items-center gap-1.5 text-sm hover:text-flag">
+              View all
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+          <FullWidthDivider />
+          <ul className="-mx-3 mt-4 grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+            {others.map((other) => (
+              <li key={other.slug}>
+                <ProjectTile project={other} className="bg-background" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }
