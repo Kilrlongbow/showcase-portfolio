@@ -146,6 +146,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-text-above-folder-open-desktop.png
 - **Status:** Done
 
+## 1.13 · Footer bar on the home page
+- **Area:** Home page
+- **Feedback:** Eugene asked for View work, GitHub, About and Contact to sit at the bottom as a footer, with a matching design and a copyright line.
+- **Change:** The links moved out of the intro text into a slim navy footer bar along the bottom of the home page. It uses the same navy and papaya as the site footer and the italic capitals of the nav, with steel-blue hover. On the left is "© 2026 Eugene Chivurayise / Frontend developer, Fontys ICT". The year comes from the same `CopyrightYear` as the main footer. The bar is 48px high, and the hero reserves that space, so the page still fits one screen; the photo now stands on the bar. The name and the folders on short screens were made slightly smaller to keep the fanned cards clear of the text. Gaps measured with the cards fanned out: 42px at 1440×900, 51px at 1280×720, 25px at 1024×700. On phones the bar ends the page, with the links above the copyright.
+- **Why:** The quick links read as navigation, not as part of the intro, and the home page gets a clear end like the other pages.
+- **Files:** `components/home-footer.tsx` (new), `components/footer.tsx`, `components/hero.tsx`, `app/page.tsx`, `app/globals.css`
+- **Before:** docs/screenshots/after-text-above-folder-open-desktop.png
+- **After:** docs/screenshots/after-footer-folder-open-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

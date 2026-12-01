@@ -33,7 +33,7 @@ export function Footer() {
   );
 }
 
-async function CopyrightYear() {
+export async function CopyrightYear() {
   "use cache";
   return new Date().getFullYear();
 }

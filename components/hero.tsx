@@ -71,14 +71,14 @@ export function Hero({ projects }: { projects: Project[] }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-x-clip px-4 pb-10 sm:px-8 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_minmax(320px,30%)] lg:pb-0"
+      className="relative isolate mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-x-clip px-4 pb-10 sm:px-8 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_minmax(320px,30%)] lg:pb-0"
     >
       <div className="relative flex flex-col">
         {/* Name: the page title, behind the photo */}
-        <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[2svh]" />
+        <NameSpotlight id="hero-title" first="Eugene" last="Chivurayise" className="relative z-0 pt-6 lg:pt-[1svh]" />
 
         {/* Intro strip: under the name, left of the photo, above the folders' fan room */}
-        <div className="relative z-30 mt-6 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 lg:mt-4 lg:max-w-[min(56%,620px)]">
+        <div className="relative z-30 mt-6 lg:mt-3 lg:max-w-[min(56%,620px)]">
           <div>
             <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
               {ROLES.map((role, i) => (
@@ -92,36 +92,11 @@ export function Hero({ projects }: { projects: Project[] }) {
                 </Fragment>
               ))}
             </p>
-            <hr className="my-2.5 h-0.5 w-12 border-0 bg-flag" />
+            <hr className="my-2 h-0.5 w-12 border-0 bg-flag" />
             <p className="text-sm leading-relaxed text-muted-foreground xl:text-base">
               I build expressive, accessible web experiences with React, TypeScript and thoughtful interaction design.
             </p>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold sm:flex-col">
-            <li>
-              <a href="#work" className="underline decoration-flag decoration-2 underline-offset-4 hover:text-flag">
-                View work
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/Kilrlongbow"
-                className="underline decoration-flag decoration-2 underline-offset-4 hover:text-flag"
-              >
-                GitHub
-              </a>
-            </li>
-            <li>
-              <Link href="/about" className="underline decoration-flag decoration-2 underline-offset-4 hover:text-flag">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="underline decoration-flag decoration-2 underline-offset-4 hover:text-flag">
-                Contact
-              </Link>
-            </li>
-          </ul>
         </div>
 
         {/*
@@ -147,9 +122,9 @@ export function Hero({ projects }: { projects: Project[] }) {
                 projects={projects}
                 activeIndex={active}
                 onActiveChange={handleFolderChange}
-                spacing={isDesktop ? (isShort ? 130 : 175) : 104}
+                spacing={isDesktop ? (isShort ? 122 : 175) : 104}
                 grow={isDesktop ? 0.6 : 0.45}
-                folderScale={isDesktop ? (isShort ? 0.7 : 1) : 0.72}
+                folderScale={isDesktop ? (isShort ? 0.65 : 1) : 0.72}
                 reach={isDesktop ? 3 : 2}
                 className={isDesktop ? (isShort ? "h-[300px]" : "h-[400px]") : "h-[300px]"}
               />
