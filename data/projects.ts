@@ -25,6 +25,8 @@ export interface CaseStudyChapter {
   body: string[];
   /** Pull quote shown in large type */
   quote?: string;
+  /** Images are phone screenshots: shown side by side in a phone frame */
+  phones?: boolean;
   /** Short items shown as a two-column list */
   list?: string[];
   /** Small labelled steps shown as a flow, e.g. for a concept */
@@ -318,7 +320,8 @@ const hiccupviewsCaseStudy: CaseStudy = {
   ],
 };
 
-const cs = (file: string, alt: string, caption?: string, fit: "contain" | undefined = "contain"): CaseStudyImage => ({
+/** Crow Studios image; shown whole by default, `null` fills the frame */
+const cs = (file: string, alt: string, caption?: string, fit: "contain" | null = "contain"): CaseStudyImage => ({
   src: `/images/projects/crow-studio/${file}`,
   alt,
   ...(caption && { caption }),
@@ -335,6 +338,7 @@ const crowStudioCaseStudy: CaseStudy = {
     { term: "Stakeholder", value: "JoinUs Foundation" },
     { term: "Disciplines", value: "Branding, strategy, creative direction" },
   ],
+  links: [{ label: "Play Kauwe Bende", href: "https://kauwebende.vercel.app" }],
   wall: {
     caption: "Flash cards from Kauwe Bende, the conversation game we made for JoinUs, in its four colour categories. Click a card to bring it to the centre.",
     cards: [
@@ -507,6 +511,45 @@ const crowStudioCaseStudy: CaseStudy = {
       ],
     },
     {
+      id: "kauwe-bende",
+      title: "Kauwe Bende",
+      heading: "From agency to a game that gets people talking.",
+      body: [
+        "With the agency in place, we built our answer for JoinUs. It started as a phone game that matched players by their answers, and became Kauwe Bende (\"crow gang\"), a card game played around a table.",
+        "Each card has a colour category (positive, reflective, future or competitive) and a symbol (crow, feather, stick or egg). You play a card that matches the colour or symbol on the pile and answer a question from its category. We tested it in three sessions with 13 players. Every session got people talking; the feedback was to make it less like Uno, with stranger questions and more action cards.",
+      ],
+      flow: ["Match the colour or symbol", "Answer a question", "Talk"],
+      flowLabel: "How a turn works",
+      images: [
+        cs("cards-positive.jpg", "Sheet of yellow Positive question cards from Kauwe Bende with crow, feather, stick and egg symbols", "Positive cards, ready to print.", undefined),
+        cs("cards-reflective.jpg", "Sheet of blue Reflective question cards from Kauwe Bende", "Reflective cards.", undefined),
+      ],
+    },
+    {
+      id: "final-game",
+      title: "The final game",
+      heading: "A playable game, live on the web.",
+      body: [
+        "The finished Kauwe Bende combines the physical cards with a companion web app on a tablet in the middle of the table. The colour of the card you play decides which category you tap; the app then gives you a random question to answer, and others can join in.",
+        "The four category cards float in a 3D scene built with Three.js and tilt along when you move the tablet. Questions are in Dutch and can be read aloud, a player may ask for one other question per turn, and the full rules are one tap away. The app installs to the home screen and works like a native app.",
+      ],
+      list: [
+        "Four 3D category cards, one per colour",
+        "Random questions per category",
+        "Read aloud in a Dutch voice",
+        "One \"other question\" per turn",
+        "Tilt the tablet to move the scene",
+        "Installs to the home screen",
+      ],
+      phones: true,
+      images: [
+        cs("kauwe-live-scene.jpg", "Kauwe Bende app: four 3D Kauwe Bende cards in yellow, green, blue and red on a dark purple grid", "The four categories as 3D cards.", null),
+        cs("kauwe-live-question.jpg", "Kauwe Bende app showing a yellow Positiviteit question with buttons to read it aloud, pick another question or close", "A Positive question, with read-aloud.", null),
+        cs("kauwe-live-rules.jpg", "Kauwe Bende app with the rules panel open, listing the four colour categories and how to set up", "The rules, built into the app.", null),
+      ],
+      link: { label: "Play Kauwe Bende", href: "https://kauwebende.vercel.app" },
+    },
+    {
       id: "reflection",
       title: "Personal reflection",
       heading: "What I learned about working as a studio.",
@@ -515,21 +558,6 @@ const crowStudioCaseStudy: CaseStudy = {
         "I also learned to be honest about how I work. I am strongest when I can set the creative direction early, and I want to join planning sooner and ask for feedback more often, instead of working alone and showing my work late.",
       ],
       quote: "I should lean into my strengths of being a vision-first creative: defining direction, feeling and outcome before execution.",
-    },
-    {
-      id: "kauwe-bende",
-      title: "Next chapter: Kauwe Bende",
-      heading: "From agency to a game that gets people talking.",
-      body: [
-        "With the agency in place, we built our answer for JoinUs. It started as a phone game that matched players by their answers, and grew into Kauwe Bende (\"crow gang\"), a card game that keeps phones away.",
-        "Each card has a colour category (positive, reflective, future or competitive) and a symbol (crow, feather, stick or egg). You play a card that matches the colour or symbol on the pile and answer its question. We tested it in three sessions with 13 players. Every session got people talking; the feedback was to make it less like Uno, with stranger questions and more action cards.",
-      ],
-      flow: ["Match the colour or symbol", "Answer the card", "Talk"],
-      flowLabel: "How a turn works",
-      images: [
-        cs("cards-positive.jpg", "Sheet of yellow Positive question cards from Kauwe Bende with crow, feather, stick and egg symbols", "Positive cards, ready to print.", undefined),
-        cs("cards-reflective.jpg", "Sheet of blue Reflective question cards from Kauwe Bende", "Reflective cards.", undefined),
-      ],
     },
   ],
 };
@@ -577,10 +605,10 @@ const allProjects: Project[] = [
     color: "#003049",
     ink: "#003049",
     discipline: "interaction",
-    contents: ["Agency", "Brand strategy", "Visual identity", "Kauwe Bende"],
+    contents: ["Agency", "Brand strategy", "Visual identity", "Kauwe Bende", "Playable game"],
     summary:
-      "The creative agency five of us built from scratch: name, brand identity, strategy and team agreements, then used to make Kauwe Bende, a conversation card game for the JoinUs Foundation.",
-    meta: { role: "Graphic designer, photographer & presenter (team of 5)", stack: "Illustrator, Figma, HTML, CSS, JavaScript", duration: "Spring 2026" },
+      "The creative agency five of us built from scratch, and what it made: Kauwe Bende, a conversation card game for the JoinUs Foundation, now playable with its 3D companion app on the web.",
+    meta: { role: "Graphic designer, photographer & presenter (team of 5)", stack: "Illustrator, Figma, JavaScript, Three.js, Vite", duration: "Spring 2026" },
     caseStudy: crowStudioCaseStudy,
     images: [
       pic("crow-studio-1.jpg", "Crow Studios brand guide page with the team values and the mascot Crowine", "contain"),

@@ -117,20 +117,29 @@ export function CaseStudyChapterSection({
       )}
 
       {images.length > 0 && (
-        <div className={cn("mt-8 grid gap-4", images.length > 1 && "sm:grid-cols-2")}>
+        <div
+          className={cn(
+            "mt-8 grid gap-4",
+            chapter.phones ? "grid-cols-3 gap-3 sm:gap-6" : images.length > 1 && "sm:grid-cols-2",
+          )}
+        >
           {images.map((image) => (
             <figure key={image.src}>
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-lg",
-                  images.length > 1 ? "aspect-[4/3]" : "aspect-[16/10]",
+                  "relative overflow-hidden",
+                  chapter.phones
+                    ? "aspect-[1/2] rounded-[1.25rem] border-4 border-space shadow-lg sm:rounded-[1.75rem] sm:border-[6px]"
+                    : images.length > 1
+                      ? "aspect-[4/3] rounded-lg"
+                      : "aspect-[16/10] rounded-lg",
                 )}
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+                  sizes={chapter.phones ? "(min-width: 1024px) 15vw, 33vw" : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"}
                   className={image.fit === "contain" ? "object-contain p-3 mix-blend-multiply" : "object-cover"}
                 />
               </div>

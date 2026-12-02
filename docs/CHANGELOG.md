@@ -260,6 +260,20 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-transparent-crow-studio.png, docs/screenshots/after-transparent-hiccupviews.png
 - **Status:** Done
 
+## 2.12 · Kauwe Bende's completion: the playable game
+- **Area:** Project pages
+- **Feedback:** Eugene asked to include the completion of Kauwe Bende in the Crow Studios project, with the final result being a playable game at https://kauwebende.vercel.app/.
+- **Change:**
+  - *New chapter 15, "The final game":* the finished Kauwe Bende combines the physical cards with a companion web app on a tablet. The colour of the card played decides which category to tap, and the app then shows a random question. The chapter lists what the app does: four 3D category cards built with Three.js, random questions per category, a Dutch read-aloud voice, one "other question" per turn, tilting the tablet to move the scene, and installing to the home screen. It shows three screenshots of the live game in phone frames (the 3D cards, a Positive question, the built-in rules) and a "Play Kauwe Bende" button. All of this was checked against the live site and its rules.
+  - *Chapter 14 "Kauwe Bende"* now covers the game's development and testing, and *Personal reflection* moves to the end (16 chapters in total).
+  - *Header and card:* the case-study header has a "Play Kauwe Bende" link; the summary mentions the playable game, and the stack now includes Three.js and Vite.
+  - *Layout:* a new `phones` option on chapters shows screenshots side by side in a phone frame.
+- **Why:** The project now ends with its real outcome: a game anyone can open and play.
+- **Files:** `data/projects.ts`, `components/projects/case-study-chapter.tsx`, `public/images/projects/crow-studio/kauwe-live-*.jpg` (new)
+- **Before:** –
+- **After:** docs/screenshots/after-final-game-crow-studio.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.
