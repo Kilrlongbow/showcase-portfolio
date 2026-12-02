@@ -343,7 +343,7 @@ function WheelCard({
         marginLeft: -width / 2,
         marginTop: -height / 2,
       }}
-      className="absolute overflow-hidden rounded-md bg-muted shadow-xl"
+      className="absolute overflow-hidden rounded-md bg-muted shadow-md will-change-transform"
     >
       {item.src ? (
         <Image

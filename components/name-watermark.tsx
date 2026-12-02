@@ -33,6 +33,8 @@ export function NameWatermark({ className }: { className?: string }) {
       const x = pointer.x - rect.left;
       const y = pointer.y - rect.top;
       const near = x > -REACH && x < rect.width + REACH && y > -REACH && y < rect.height + REACH;
+      // Far away and already closed: leave the masks alone so the big name is not repainted
+      if (!near && el.dataset.spot === "off") return;
       el.style.setProperty("--spot-x", `${x}px`);
       el.style.setProperty("--spot-y", `${y}px`);
       el.dataset.spot = near ? "on" : "off";

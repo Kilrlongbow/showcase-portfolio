@@ -236,6 +236,20 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-flashcards-crow-studio-desktop.png, docs/screenshots/after-flashcards-crow-studio-mobile.png
 - **Status:** Done
 
+## 2.9 · Flash cards in the site palette, and a performance clean-up
+- **Area:** Project pages, home page, performance
+- **Feedback:** "The colours and imagery don't quite sit well, the cards should not have a background but embed into the collection." Then: "The website is lagging and not responsive, clean it up."
+- **Change:** *Cards:* the dark violet band is gone. The flash cards now sit straight on the page and fade out at every edge, so they read as part of the case study. Each card is white with a thin border in its category colour, now taken from the portfolio palette: gold for Positive, steel blue for Reflective, deep-space navy for Future and flag red for Competitive. The text is navy, as on the rest of the site. *Speed:*
+  - **Flash-card wall:** the per-card motion blur (an SVG filter on every moving card, the most expensive part) is removed. The animation loop now sleeps between hand-offs instead of redrawing every frame, and only touches a card when it actually moves. The edge fade is a GPU mask over cards that already sit on their own compositor layers.
+  - **Case studies:** scrolling only updates the chapter index. The wall and the chapters are memoised, so they no longer re-render on every chapter change (the Crow Studios script time while scrolling dropped from about 57 ms to about 21 ms per 4 seconds).
+  - **Home:** the name spotlight no longer repaints the large name on every mouse move anywhere on the window, only when the cursor is near it (home page main-thread time while scrolling dropped from about 129 ms to about 35 ms per 4 seconds).
+  - **HiccupViews:** the reel cards get their own compositor layer and a lighter shadow, and the fixed case-study backdrop is promoted to its own layer.
+- **Why:** The site should feel instant. The wall now belongs to the page instead of sitting on top of it.
+- **Files:** `components/ui/flashcard-wall.tsx`, `components/projects/wall-case-study.tsx`, `components/projects/case-study-chapter.tsx`, `components/projects/reel-case-study.tsx`, `components/ui/halo-reel.tsx`, `components/name-watermark.tsx`, `app/projects/[slug]/page.tsx`
+- **Before:** docs/screenshots/after-flashcards-crow-studio-desktop.png
+- **After:** docs/screenshots/after-cleanup-crow-studio-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

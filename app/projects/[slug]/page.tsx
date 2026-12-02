@@ -44,7 +44,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
   return (
     <article className="relative isolate mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
       {/* Fixed backdrop: stays still while the case study scrolls over it */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden will-change-transform">
         <div
           className="absolute inset-0"
           style={{

@@ -1,9 +1,31 @@
 "use client";
 
+import { memo } from "react";
 import { CATEGORY_STYLE, FlashCardWall } from "@/components/ui/flashcard-wall";
 import type { CaseStudy } from "@/data/projects";
-import { CaseStudyChapterSection, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
+import { CaseStudyChapters, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
 import { cn } from "@/lib/utils";
+
+/** The flash-card band. Memoised so the chapter index updating on scroll never re-renders the wall */
+const WallBand = memo(function WallBand({ wall }: { wall: NonNullable<CaseStudy["wall"]> }) {
+  return (
+    <figure className="relative">
+      {/* Breaks out of the content column to the full screen width */}
+      <div className="relative left-1/2 h-[420px] w-screen -translate-x-1/2 sm:h-[520px] lg:h-[600px]">
+        <FlashCardWall decorative cards={wall.cards} />
+      </div>
+      <figcaption className="mt-3 text-sm text-muted-foreground">{wall.caption}</figcaption>
+      {/* The wall itself is visual; this is the same content for screen readers */}
+      <ul className="sr-only">
+        {wall.cards.map((card) => (
+          <li key={card.question}>
+            {CATEGORY_STYLE[card.category].label}: {card.question}
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+});
 
 /**
  * A full-width wall of flash cards under the header, then the chapters with
@@ -15,23 +37,7 @@ export function WallCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
 
   return (
     <>
-      {wall && (
-        <figure className="relative">
-          {/* Breaks out of the content column to the full screen width */}
-          <div className="relative left-1/2 h-[420px] w-screen -translate-x-1/2 sm:h-[520px] lg:h-[600px]">
-            <FlashCardWall decorative cards={wall.cards} />
-          </div>
-          <figcaption className="mt-3 text-sm text-muted-foreground">{wall.caption}</figcaption>
-          {/* The wall itself is visual; this is the same content for screen readers */}
-          <ul className="sr-only">
-            {wall.cards.map((card) => (
-              <li key={card.question}>
-                {CATEGORY_STYLE[card.category].label}: {card.question}
-              </li>
-            ))}
-          </ul>
-        </figure>
-      )}
+      {wall && <WallBand wall={wall} />}
 
       <div className="mt-8 grid grid-cols-1 lg:mt-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="Chapters" className="hidden lg:block">
@@ -57,16 +63,7 @@ export function WallCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
         </nav>
 
         <div className="flex max-w-3xl flex-col">
-          {chapters.map((chapter, i) => (
-            <CaseStudyChapterSection
-              key={chapter.id}
-              ref={refFor(i)}
-              chapter={chapter}
-              index={i}
-              color={color}
-              ink={ink}
-            />
-          ))}
+          <CaseStudyChapters chapters={chapters} color={color} ink={ink} refFor={refFor} />
         </div>
       </div>
     </>

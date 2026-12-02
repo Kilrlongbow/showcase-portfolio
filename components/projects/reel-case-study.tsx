@@ -3,7 +3,7 @@
 import { HaloReel } from "@/components/ui/halo-reel";
 import { useMediaQuery } from "@/lib/use-media-query";
 import type { CaseStudy } from "@/data/projects";
-import { CaseStudyChapterSection, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
+import { CaseStudyChapters, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
 
 /**
  * The photo reel keeps looping in a sticky column while the chapters scroll
@@ -48,17 +48,7 @@ export function ReelCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
       </div>
 
       <div className="flex flex-col">
-        {chapters.map((chapter, i) => (
-          <CaseStudyChapterSection
-            key={chapter.id}
-            ref={refFor(i)}
-            chapter={chapter}
-            index={i}
-            color={color}
-            ink={ink}
-            className="lg:first:pt-[18svh]"
-          />
-        ))}
+        <CaseStudyChapters chapters={chapters} color={color} ink={ink} refFor={refFor} firstClassName="lg:first:pt-[18svh]" />
       </div>
     </div>
   );

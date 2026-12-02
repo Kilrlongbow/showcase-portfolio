@@ -7,8 +7,8 @@ import * as React from "react"
 import { Bird, Egg, Feather } from "lucide-react"
 
 /* A staggered wall of flash cards. Every few seconds the wall hands the centre to the
-   next card: the cards above leave first, each a beat after the one above it, with a
-   vertical motion blur that resolves into crisp type as the card settles. Layout units
+   next card: the cards above leave first, each a beat after the one above it. Only
+   transforms change while it moves, and the loop sleeps between hand-offs. Layout units
    are "stage px" (an 864 px tall stage), scaled to the height of the component. */
 
 export type FlashCardCategory = "positive" | "reflective" | "future" | "competitive"
@@ -26,10 +26,6 @@ export interface FlashCardWallProps {
   interval?: number
   /** Playback speed of the hand-off motion. 1 is the reference timing, 2 is twice as fast. */
   speed?: number
-  /** Backdrop colours */
-  background?: string
-  glow?: string
-  haze?: string
   /** Small name printed at the foot of every card */
   deckName?: string
   /** Purely visual wall: cards are not keyboard stops (provide the content another way). Clicking still works. */
@@ -39,13 +35,17 @@ export interface FlashCardWallProps {
   style?: React.CSSProperties
 }
 
-/** Category colours taken from the printed Kauwe Bende cards */
-export const CATEGORY_STYLE: Record<FlashCardCategory, { label: string; bg: string; ink: string }> = {
-  positive: { label: "Positive", bg: "#FFE11A", ink: "#17172B" },
-  reflective: { label: "Reflective", bg: "#3F7DF6", ink: "#17172B" },
-  future: { label: "Future", bg: "#6BE33F", ink: "#17172B" },
-  competitive: { label: "Competitive", bg: "#F2302C", ink: "#17172B" },
+/** The deck's four categories, in the portfolio palette: `color` for the border and symbols, `chipText` on the label */
+export const CATEGORY_STYLE: Record<FlashCardCategory, { label: string; color: string; chipText: string }> = {
+  positive: { label: "Positive", color: "#D9A441", chipText: "#003049" },
+  reflective: { label: "Reflective", color: "#669BBC", chipText: "#003049" },
+  future: { label: "Future", color: "#003049", chipText: "#FDF0D5" },
+  competitive: { label: "Competitive", color: "#C1121F", chipText: "#FFFFFF" },
 }
+
+const INK = "#003049"
+const EDGE_FADE =
+  "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent)"
 
 // ---------- geometry (stage px, 864 px tall stage) ----------
 const STAGE_H = 864
@@ -67,7 +67,6 @@ const S_START = 60
 const TOTAL = -516
 const T_END = S_START + S_T.length - 1
 const LAG = 12.8 // frames of lag per row pitch further back along the motion
-const BLUR_K = 0.17 // motion blur sigma per px/frame of speed
 
 function lookup(tab: number[], x: number) {
   if (x <= 0) return tab[0]
@@ -124,9 +123,6 @@ export function FlashCardWall({
   cards,
   interval = 3,
   speed = 2,
-  background = "#17172B",
-  glow = "#DF58C1",
-  haze = "#614DAA",
   deckName = "Kauwe Bende",
   decorative = false,
   onSelect,
@@ -137,9 +133,8 @@ export function FlashCardWall({
   const reduced = useReducedMotion()
   const [size, setSize] = React.useState({ w: 720, h: 864 })
   const [cells, setCells] = React.useState<Cell[]>([])
-  const uid = "fw" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
 
-  type CardEls = { root: HTMLDivElement; inner: HTMLDivElement; blur: SVGFEGaussianBlurElement | null }
+  type CardEls = { root: HTMLDivElement; last: string }
   const els = React.useRef(new Map<string, CardEls>())
   const st = React.useRef({
     clock: 0,
@@ -202,6 +197,8 @@ export function FlashCardWall({
   }, [wr])
 
   const frameRef = React.useRef<() => void>(() => {})
+  // Restarts the animation loop after it fell asleep between hand-offs
+  const wakeRef = React.useRef<() => void>(() => {})
 
   const select = React.useCallback((c: number, r: number) => {
     const S = st.current
@@ -216,6 +213,7 @@ export function FlashCardWall({
     }
     if (P.interval > 0) S.nextAuto = S.clock + P.interval
     if (P.reduced) requestAnimationFrame(() => frameRef.current())
+    else wakeRef.current()
     const i = pickCard(P.cards.length, c, r)
     if (i >= 0 && P.onSelect) P.onSelect(i, P.cards[i])
   }, [])
@@ -265,31 +263,27 @@ export function FlashCardWall({
       }
       return [x, y]
     }
-    const dt = 0.5 / fps
     for (const cell of need) {
       const e = els.current.get(cell.key)
       if (!e) continue
       const [x, y] = pos(cell.c, cell.r, S.clock)
-      const [x0, y0] = pos(cell.c, cell.r, S.clock - dt)
-      const vx = Math.abs(x - x0) * 2, vy = Math.abs(y - y0) * 2
       const h0 = S.hoverAmt.get(cell.key) || 0
       const h = h0 + ((S.hover === cell.key ? 1 : 0) - h0) * 0.18
       if (Math.abs(h) > 0.001) S.hoverAmt.set(cell.key, h)
       else S.hoverAmt.delete(cell.key)
-      const sharp = 1 - 0.85 * h
-      const bx = vx * BLUR_K * Math.pow(vx / 15, 0.35) * sharp, by = vy * BLUR_K * Math.pow(vy / 15, 0.35) * sharp
       const lift = h * 10
       // A slight resting tilt per card, straightened on hover, so the wall reads as a spread deck
       const tilt = ((mod(cell.c * 7 + cell.r * 3, 5) - 2) * 0.9 * (1 - h)).toFixed(2)
-      e.root.style.transform = `translate(${(wr / 2 + x - CW / 2).toFixed(2)}px, ${(STAGE_H / 2 + CY + y - CH / 2 - lift).toFixed(2)}px) rotate(${tilt}deg) scale(${(1 + h * 0.03).toFixed(4)})`
+      const transform = `translate(${(wr / 2 + x - CW / 2).toFixed(1)}px, ${(STAGE_H / 2 + CY + y - CH / 2 - lift).toFixed(1)}px) rotate(${tilt}deg) scale(${(1 + h * 0.03).toFixed(3)})`
+      // Only touch the DOM when the card actually moved
+      if (transform === e.last) continue
+      e.last = transform
+      e.root.style.transform = transform
       e.root.style.zIndex = h > 0.01 ? "2" : "1"
       e.root.style.setProperty("--fw-hover", h.toFixed(3))
-      if (e.blur && (bx > 0.05 || by > 0.05)) {
-        e.blur.setAttribute("stdDeviation", `${bx.toFixed(2)} ${by.toFixed(2)}`)
-        e.inner.style.filter = `url(#${uid}-${cell.key.replace(":", "_").replace(/-/g, "m")})`
-      } else e.inner.style.filter = "none"
     }
-  }, [neededCells, wr, uid])
+  }, [neededCells, wr])
+
 
   React.useLayoutEffect(() => {
     frameRef.current = frame
@@ -301,21 +295,40 @@ export function FlashCardWall({
     let raf = 0
     let visible = true
     let inView = true
+    let idleTimer = 0
+    const idle = () => !S.moves.length && !S.hover && S.hoverAmt.size === 0
     const loop = (now: number) => {
       if (S.last >= 0) S.clock += Math.max(0, now - S.last) / 1000
       S.last = now
       frame()
+      if (idle()) {
+        // Nothing moving: sleep until the next hand-off instead of redrawing every frame
+        raf = 0
+        const wait = Math.max(0, S.nextAuto - S.clock)
+        if (Number.isFinite(wait)) idleTimer = window.setTimeout(wake, wait * 1000)
+        return
+      }
       raf = requestAnimationFrame(loop)
     }
+    // Resume after an idle sleep; the clock keeps the time that passed while asleep
+    const wake = () => {
+      window.clearTimeout(idleTimer)
+      if (raf || !visible || !inView || props.current.reduced) return
+      raf = requestAnimationFrame(loop)
+    }
+    // Start after being hidden or off screen; that time does not count
     const start = () => {
       if (raf || !visible || !inView) return
+      window.clearTimeout(idleTimer)
       S.last = -1
       raf = requestAnimationFrame(loop)
     }
     const stop = () => {
       if (raf) cancelAnimationFrame(raf)
       raf = 0
+      window.clearTimeout(idleTimer)
     }
+    wakeRef.current = wake
     const onVis = () => {
       visible = document.visibilityState !== "hidden"
       if (visible && !props.current.reduced) start()
@@ -344,34 +357,27 @@ export function FlashCardWall({
     frame()
   })
 
-  const backdrop = [
-    `radial-gradient(circle 700px at ${(wr - 40).toFixed(0)}px 40px, color-mix(in srgb, ${glow} 70%, transparent), color-mix(in srgb, ${glow} 25%, transparent) 40%, transparent 75%)`,
-    `radial-gradient(ellipse 900px 600px at 10% 110%, color-mix(in srgb, ${haze} 60%, transparent), transparent 70%)`,
-    background,
-  ].join(", ")
 
   const card = (cell: Cell) => {
     const i = pickCard(cards.length, cell.c, cell.r)
     const item = cards[i]
     if (!item) return null
     const look = CATEGORY_STYLE[item.category]
-    const fid = `${uid}-${cell.key.replace(":", "_").replace(/-/g, "m")}`
     return (
       <div
         key={cell.key}
         ref={(el) => {
           if (el) {
-            els.current.set(cell.key, {
-              root: el,
-              inner: el.firstElementChild as HTMLDivElement,
-              blur: el.querySelector("feGaussianBlur"),
-            })
+            els.current.set(cell.key, { root: el, last: "" })
           } else els.current.delete(cell.key)
         }}
         role={decorative ? undefined : "button"}
         tabIndex={decorative ? -1 : 0}
         aria-label={decorative ? undefined : `${look.label}: ${item.question}`}
-        onPointerEnter={() => (st.current.hover = cell.key)}
+        onPointerEnter={() => {
+          st.current.hover = cell.key
+          wakeRef.current()
+        }}
         onPointerLeave={() => {
           if (st.current.hover === cell.key) st.current.hover = ""
         }}
@@ -389,66 +395,50 @@ export function FlashCardWall({
             position: "absolute",
             inset: 0,
             borderRadius: RAD,
-            background: look.bg,
-            color: look.ink,
-            padding: 18,
-            boxShadow: "0 24px 40px -18px rgba(6, 4, 20, calc(0.55 + var(--fw-hover, 0) * 0.2)), inset 0 0 0 2px rgba(255,255,255,0.35)",
+            background: "#FFFFFF",
+            color: INK,
+            border: `3px solid ${look.color}`,
+            display: "flex",
+            flexDirection: "column",
+            padding: "26px 28px 22px",
+            boxShadow: "0 22px 40px -24px rgba(0, 48, 73, calc(0.45 + var(--fw-hover, 0) * 0.2)), 0 2px 6px rgba(0, 48, 73, 0.06)",
           }}
         >
-          {/* white face of the card, like the printed deck */}
-          <div
-            style={{
-              position: "relative",
-              height: "100%",
-              borderRadius: RAD - 8,
-              background: "#FFFFFF",
-              border: `3px solid ${look.ink}`,
-              display: "flex",
-              flexDirection: "column",
-              padding: "22px 24px 20px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span
-                style={{
-                  background: look.bg,
-                  border: `2px solid ${look.ink}`,
-                  borderRadius: 999,
-                  padding: "6px 14px",
-                  fontSize: 15,
-                  fontWeight: 800,
-                  letterSpacing: 1.6,
-                  textTransform: "uppercase",
-                }}
-              >
-                {look.label}
-              </span>
-              <SymbolIcon symbol={item.symbol} size={38} color={look.ink} />
-            </div>
-            <p
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span
               style={{
-                margin: "auto 0",
-                fontSize: 34,
-                lineHeight: 1.12,
-                fontWeight: 800,
-                letterSpacing: -0.4,
-                textWrap: "balance",
+                background: look.color,
+                color: look.chipText,
+                borderRadius: 999,
+                padding: "7px 15px",
+                fontSize: 15,
+                fontWeight: 700,
+                letterSpacing: 1.6,
+                textTransform: "uppercase",
               }}
             >
-              {item.question}
-            </p>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 14, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", opacity: 0.7 }}>
-              <span>{deckName}</span>
-              <span style={{ transform: "rotate(180deg)", display: "inline-flex" }}>
-                <SymbolIcon symbol={item.symbol} size={24} color={look.ink} />
-              </span>
-            </div>
+              {look.label}
+            </span>
+            <SymbolIcon symbol={item.symbol} size={36} color={look.color} />
           </div>
-          <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-            <filter id={fid} x="-20%" y="-25%" width="140%" height="150%" colorInterpolationFilters="sRGB">
-              <feGaussianBlur stdDeviation="0 0" />
-            </filter>
-          </svg>
+          <p
+            style={{
+              margin: "auto 0",
+              fontSize: 33,
+              lineHeight: 1.14,
+              fontWeight: 700,
+              letterSpacing: -0.4,
+              textWrap: "balance",
+            }}
+          >
+            {item.question}
+          </p>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 13, fontWeight: 600, letterSpacing: 1.4, textTransform: "uppercase", color: "rgba(0, 48, 73, 0.6)" }}>
+            <span>{deckName}</span>
+            <span style={{ transform: "rotate(180deg)", display: "inline-flex" }}>
+              <SymbolIcon symbol={item.symbol} size={22} color={look.color} />
+            </span>
+          </div>
         </div>
       </div>
     )
@@ -458,10 +448,24 @@ export function FlashCardWall({
     <div
       ref={rootRef}
       className={className}
-      style={{ position: "relative", overflow: "hidden", width: "100%", height: "100%", minHeight: 360, background, isolation: "isolate", fontFamily: "var(--font-inter), system-ui, sans-serif", ...style }}
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        width: "100%",
+        height: "100%",
+        minHeight: 360,
+        isolation: "isolate",
+        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        // No backdrop: the cards sit on the page and fade out at every edge.
+        // The cards are their own compositor layers, so the mask stays on the GPU.
+        maskImage: EDGE_FADE,
+        WebkitMaskImage: EDGE_FADE,
+        maskComposite: "intersect",
+        WebkitMaskComposite: "source-in",
+        ...style,
+      }}
     >
       <div style={{ position: "absolute", left: 0, top: 0, width: wr, height: STAGE_H, transform: `scale(${s})`, transformOrigin: "0 0" }}>
-        <div style={{ position: "absolute", inset: 0, background: backdrop }} />
         {cells.map(card)}
       </div>
     </div>

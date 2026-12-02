@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { memo, useCallback, useEffect, useRef, useState, type Ref } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudyChapter } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -26,9 +26,13 @@ export function useActiveChapter() {
     return () => observer.disconnect();
   }, []);
 
-  const refFor = (i: number) => (el: HTMLElement | null) => {
-    refs.current[i] = el;
-  };
+  // Stable, so memoised chapter lists don't re-render when the active chapter changes
+  const refFor = useCallback(
+    (i: number) => (el: HTMLElement | null) => {
+      refs.current[i] = el;
+    },
+    [],
+  );
   return { active, refFor };
 }
 
@@ -151,3 +155,33 @@ export function CaseStudyChapterSection({
     </section>
   );
 }
+
+/**
+ * All chapters of a case study. Memoised: scrolling only changes which chapter
+ * is active, and that must not re-render every chapter and image.
+ */
+export const CaseStudyChapters = memo(function CaseStudyChapters({
+  chapters,
+  color,
+  ink,
+  refFor,
+  firstClassName,
+}: {
+  chapters: CaseStudyChapter[];
+  color: string;
+  ink: string;
+  refFor: (i: number) => (el: HTMLElement | null) => void;
+  firstClassName?: string;
+}) {
+  return chapters.map((chapter, i) => (
+    <CaseStudyChapterSection
+      key={chapter.id}
+      ref={refFor(i)}
+      chapter={chapter}
+      index={i}
+      color={color}
+      ink={ink}
+      className={firstClassName}
+    />
+  ));
+});
