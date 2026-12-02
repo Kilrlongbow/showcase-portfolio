@@ -1,5 +1,3 @@
-import type { FlashCard } from "@/components/ui/flashcard-wall";
-
 export interface ProjectImage {
   src: string;
   alt: string;
@@ -46,12 +44,6 @@ export interface CaseStudy {
   links?: { label: string; href: string }[];
   /** Looping photo ring beside the chapters */
   reel?: ProjectImage[];
-  /** Full-width wall of frosted cards above the chapters */
-  /** Full-width wall of flash cards above the chapters */
-  wall?: {
-    caption: string;
-    cards: FlashCard[];
-  };
   chapters: CaseStudyChapter[];
 }
 
@@ -335,27 +327,6 @@ const crowStudioCaseStudy: CaseStudy = {
     { term: "Stakeholder", value: "JoinUs Foundation" },
     { term: "Disciplines", value: "Branding, strategy, creative direction" },
   ],
-  wall: {
-    caption: "Flash cards from Kauwe Bende, the conversation game we made for JoinUs, in its four colour categories. Click a card to bring it to the centre.",
-    cards: [
-      { category: "positive", symbol: "crow", question: "If your life was a meme, what would the caption say?" },
-      { category: "reflective", symbol: "feather", question: "What do you wish people understood about you?" },
-      { category: "future", symbol: "egg", question: "What skill would you love to master?" },
-      { category: "competitive", symbol: "stick", question: "Defend an unpopular food opinion." },
-      { category: "positive", symbol: "feather", question: "What weird food combination do you enjoy?" },
-      { category: "reflective", symbol: "crow", question: "When was the last time you felt deeply connected to someone?" },
-      { category: "future", symbol: "stick", question: "What trip would you love to take soon?" },
-      { category: "competitive", symbol: "egg", question: "What movie would you defend forever?" },
-      { category: "positive", symbol: "egg", question: "What's the best piece of advice you've ever received?" },
-      { category: "reflective", symbol: "stick", question: "What news headline would describe your past year?" },
-      { category: "future", symbol: "crow", question: "What moment this year would you fast forward to?" },
-      { category: "competitive", symbol: "feather", question: "Rank these: sleep, money, free time." },
-      { category: "positive", symbol: "stick", question: "What object deserves a massive upgrade?" },
-      { category: "reflective", symbol: "egg", question: "What advice did you ignore but later realised was right?" },
-      { category: "future", symbol: "feather", question: "What would your dream internship look like?" },
-      { category: "competitive", symbol: "crow", question: "What is the ultimate study snack?" },
-    ],
-  },
   chapters: [
     {
       id: "overview",
