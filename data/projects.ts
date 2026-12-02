@@ -49,6 +49,13 @@ export interface CaseStudy {
   /** Looping photo ring beside the chapters */
   reel?: ProjectImage[];
   /** Full-width wall of frosted cards above the chapters */
+  /** Animated mesh-gradient figure with a quote, shown above the chapters */
+  mascot?: {
+    colors: string[];
+    eyeColor: string;
+    quote: string;
+    caption: string;
+  };
   /** Full-width wall of flash cards above the chapters */
   wall?: {
     caption: string;
@@ -562,6 +569,200 @@ const crowStudioCaseStudy: CaseStudy = {
   ],
 };
 
+/** Krom Studio image; shown whole by default, `null` fills the frame */
+const ks = (file: string, alt: string, caption?: string, fit: "contain" | null = "contain"): CaseStudyImage => ({
+  src: `/images/projects/krom-studio/${file}`,
+  alt,
+  ...(caption && { caption }),
+  ...(fit && { fit }),
+});
+
+const kromStudioCaseStudy: CaseStudy = {
+  kicker: "Case study / 03",
+  year: "2026 – 2027",
+  tagline: "Research. Design. Development.",
+  facts: [
+    { term: "My role", value: "Developer & researcher: NFC, backend, hosting" },
+    { term: "Team", value: "Tom van Ooijen, Rayan Fakri, Dean Azghari and me" },
+    { term: "Client", value: "Krom Studio · Who Owns the Night?" },
+    { term: "Status", value: "Working prototype, testing until Jan 2027" },
+  ],
+  links: [
+    { label: "Try Linked", href: "https://linked-mu-jet.vercel.app" },
+    { label: "View code", href: "https://github.com/tomvanooijenscrum-afk/linked" },
+  ],
+  mascot: {
+    colors: ["#C9C3E6", "#6847F5", "#D93A40", "#1D1838", "#0F0C1F"],
+    eyeColor: "#F4F1FF",
+    quote: "“You’re safe to pause here. What would help you right now?”",
+    caption:
+      "The tone Linked is built around, taken from our research: asking for help should never start with “Tell us what happened”. Move your cursor: someone is looking out for you.",
+  },
+  chapters: [
+    {
+      id: "overview",
+      title: "Project overview",
+      heading: "A little closer to help.",
+      body: [
+        "Linked is a web app that makes it easier to ask for help when you feel uncomfortable or unsafe on a night out in Eindhoven. We made it for Krom Studio's brief “Who Owns the Night?”, as a team of four.",
+        "It has two ways in: open the web app on your phone, or tap an NFC wristband against it. Both lead to the same platform, where someone can ask for help and volunteers receive, accept and manage the requests.",
+      ],
+    },
+    {
+      id: "brief",
+      title: "The brief",
+      heading: "Who owns the night?",
+      body: [
+        "Our class was asked to look at Eindhoven's nightlife from different perspectives and find problems worth solving. We chose personal safety: how someone reaches assistance when a night out stops feeling right.",
+        "Asking for help is harder than it sounds. People don't always know who to approach, where to go or how to explain what is happening.",
+      ],
+      quote:
+        "How can we develop an accessible web-based assistance platform that makes it easier for people in Eindhoven to request help when they feel unsafe during nightlife?",
+    },
+    {
+      id: "research",
+      title: "Research & discovery",
+      heading: "The help exists. Reaching it is the problem.",
+      body: [
+        "Eindhoven already has support: the Nachtambassade on weekend nights, the municipality's anonymous Stop Intimidatie reports and a 24/7 anonymous line from Centrum Seksueel Geweld. The gap is knowing where to go, what will happen and whether asking will trigger consequences you don't want.",
+        "We also widened the audience. Feeling unsafe is not only a young clubgoer's issue: it depends on age, gender, language, disability and whether you are alone. We researched existing work and the ethical side, from tracking to stigma, before deciding what to build.",
+      ],
+      images: [ks("segments.png", "Audience map: people who ask for help, people who respond such as volunteers and stewards, people who run it such as Krom Studio, and edge cases like non-Dutch speakers and people without a working phone", "Who Linked is for, and who makes it work.")],
+    },
+    {
+      id: "framing",
+      title: "Problem framing",
+      heading: "Early, discreet, low-threshold.",
+      body: [
+        "Nightlife safety is too broad to solve at once, so we narrowed it: make it easier to reach assistance when you need it. Linked sits between “something feels wrong” and “I feel unsafe”. It never replaces 112.",
+        "Staying anonymous became a core requirement, and so did control: a request should not automatically mean calling the police or explaining everything.",
+      ],
+      images: [ks("spectrum.png", "Spectrum from I'm okay to something feels wrong, I feel unsafe and I need immediate help. Linked focuses on discreet, early, low-threshold support; immediate help goes to 112", "Where Linked fits, and where 112 takes over.")],
+    },
+    {
+      id: "journey",
+      title: "User journey",
+      heading: "Designing for one hard moment.",
+      body: [
+        "We mapped Sara's night out: from enjoying the evening, to something feeling wrong, to asking for help and getting support. Every step showed where hesitation or confusion could stop her from asking.",
+      ],
+      images: [ks("journey.png", "User journey of Sara's night out across before, something feels wrong, asking for help, waiting, support and after, with her expected feelings at each step", "Sara's night out: the journey we designed for (to be validated).")],
+    },
+    {
+      id: "concept",
+      title: "Concept",
+      heading: "One tap, two ways in.",
+      body: [
+        "We compared three help screens: one big button, support levels, and a guided choice. One tap won, because someone under stress should not have to decide what kind of help they need.",
+        "The wristband gives a second way in: no app to download, no website to search for. User stories with acceptance criteria broke the concept into features we could build sprint by sprint.",
+      ],
+      images: [
+        ks("ex-concepts.png", "Three concept directions for the help screen: A one tap (chosen), B support levels, C guided choice", "Three directions; one tap was chosen."),
+        ks("sitemap.png", "Sitemap of Linked with the help page, help points, feedback, volunteer inbox and wristband administration", "How the pages connect."),
+      ],
+    },
+    {
+      id: "design",
+      title: "Interface design",
+      heading: "Clear for the requester, calm for the volunteer.",
+      body: [
+        "The requester sees one action and a clear status at every step: sent, received, a volunteer on the way, or cancelled. Volunteers get an inbox with the nearest request on top, so they can understand what is happening and where help is needed.",
+      ],
+      images: [
+        ks("wf-requester.png", "Requester wireframes: home, request sent, received with approximate area, and cancelled", "Requester flow."),
+        ks("wf-volunteer.png", "Volunteer wireframe: requests overview with availability switch, request list and a map of request locations", "Volunteer inbox."),
+      ],
+    },
+    {
+      id: "my-role",
+      title: "My role",
+      heading: "Wristbands, backend and the live app.",
+      body: [
+        "I took on the parts where the concept meets real hardware and real servers.",
+      ],
+      list: [
+        "NFC wristband programming and tap requests",
+        "Wristband registration with Web Serial",
+        "Hosting the Flask backend on Vercel with Postgres",
+        "Help requests shared across devices",
+        "The anonymous feedback page",
+        "Phone-first redesign with dark mode, map and sounds",
+      ],
+    },
+    {
+      id: "nfc",
+      title: "NFC wristbands",
+      heading: "Tap a wristband, open help.",
+      body: [
+        "I started with an Arduino Uno R3 and an RFID-RC522 reader to learn how tags are detected, and what separates RFID from NFC. To let a wristband open a website on any phone, I moved to a PN532 NFC reader writing a link onto NTAG213 wristbands.",
+        "Administrators connect the reader to the browser with Web Serial, program a blank wristband and register it. A small serial protocol between the web app and the Arduino firmware keeps every command checked, from scanning to writing and verifying.",
+      ],
+      flow: ["Tap the wristband", "Phone opens Linked", "Request reaches volunteers"],
+      flowLabel: "How a wristband request works",
+      images: [ks("seq-nfc.png", "Sequence diagram: the volunteer page polls a local bridge, the Arduino with PN532 detects an NTAG213 wristband, and the tap appears as a request with an alert for volunteers", "How a wristband tap reaches the volunteer inbox.")],
+    },
+    {
+      id: "build",
+      title: "Development",
+      heading: "From one browser to every device.",
+      body: [
+        "The first prototype lived in one browser tab. We moved requests to a Flask server with a Postgres database on Vercel, so a phone can ask for help and every volunteer sees it within seconds. The first volunteer to accept gets it; the requester sees “A volunteer is on the way”.",
+        "Privacy shaped the code: the requester's secret travels in a header, only its hash is stored, anonymous requests are rate-limited, and every location in the demo is simulated. Every part has automated tests, from the help page to the NFC bridge.",
+      ],
+      list: [
+        "Ask for help, status and cancel",
+        "Volunteer inbox with availability",
+        "English and Dutch help page",
+        "Help points with opening hours",
+        "Optional anonymous feedback",
+        "Illustrated map and sound cues",
+      ],
+      images: [ks("state-request.png", "State diagram of a help request: idle, pending, accepted by a volunteer, or cancelled by the requester", "The life of a help request.")],
+    },
+    {
+      id: "prototype",
+      title: "The prototype",
+      heading: "Live, on a phone near you.",
+      body: [
+        "Linked runs online: a phone-first help page with one bold button, a volunteer inbox and wristband administration behind a login, help points around Stratumseind and an anonymous feedback form.",
+      ],
+      phones: true,
+      images: [
+        ks("live-help.jpg", "Linked help page on a phone: a large red Ask for help button above a status card and an illustrated map, with Find Help Points and Call 112", "The help page.", null),
+        ks("live-wristbands.jpg", "Linked wristband administration page: Program a wristband, tap to help, with an administrator sign-in", "Wristband administration.", null),
+        ks("live-feedback.jpg", "Linked feedback page: optional and anonymous, with a 1 to 5 rating and feedback topics", "Anonymous feedback.", null),
+      ],
+      link: { label: "Try Linked", href: "https://linked-mu-jet.vercel.app" },
+    },
+    {
+      id: "testing",
+      title: "Testing",
+      heading: "Does it work, and can people use it?",
+      body: [
+        "Automated tests cover the requester flow, the volunteer inbox, wristbands, help points, feedback, the server and the NFC bridge. Testing with real people is next: sessions with requesters, volunteers and wristbands are planned, and the project runs until January 2027.",
+      ],
+    },
+    {
+      id: "collaboration",
+      title: "Collaboration",
+      heading: "Sprints, stand-ups and a shared board.",
+      body: [
+        "We worked in sprints with planning, stand-ups and retrospectives, a collaboration contract and a Trello board, so the four of us could divide the work and keep features working together instead of as separate parts.",
+      ],
+      images: [ks("trello-assignments.png", "Bar chart of Trello card assignments per team member, split into user-story assignments and other cards", "Who picked up which cards on our Trello board.")],
+    },
+    {
+      id: "reflection",
+      title: "Reflection",
+      heading: "An idea is easy. Making it work is the project.",
+      body: [
+        "Linked taught me how much thinking a solution needs before and during development. Turning an idea into something practical takes research, planning, testing and a clear picture of who will use it, especially when that person is stressed and in a hurry.",
+        "It also pushed me into hardware, servers and hosting, and made me more confident designing, building and evaluating a web application end to end.",
+      ],
+    },
+  ],
+};
+
 const allProjects: Project[] = [
   {
     slug: "hiccupviews",
@@ -653,10 +854,11 @@ const allProjects: Project[] = [
     color: "#780000",
     ink: "#780000",
     discipline: "ux-research",
-    contents: ["Problem", "Research", "Prototype", "Result"],
+    contents: ["Research", "Concept", "NFC wristbands", "Development", "Live prototype"],
     summary:
-      "Linked: for Krom Studio's brief Who Owns the Night?, a web app that lets someone who feels unsafe on a night out in Eindhoven ask for help in one tap.",
-    meta: { role: "Researcher, designer & developer (team of 4)", stack: "HTML, CSS, JavaScript, NFC", duration: "Sep 2026 – Jan 2027" },
+      "Linked: for Krom Studio's brief Who Owns the Night?, a live web app and NFC wristband that let someone who feels unsafe on a night out in Eindhoven ask for help in one tap.",
+    meta: { role: "Developer & researcher (team of 4)", stack: "JavaScript, Python (Flask), Postgres, Arduino NFC, Vercel", duration: "Sep 2026 – Jan 2027" },
+    caseStudy: kromStudioCaseStudy,
     images: [
       pic("krom-studio-1.jpg", "User journey of Sara asking for help during a night out", "contain"),
       pic("krom-studio-2.jpg", "Three concept directions for the help screen, with one-tap chosen", "contain"),

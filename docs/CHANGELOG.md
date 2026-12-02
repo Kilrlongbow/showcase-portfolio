@@ -274,6 +274,22 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-final-game-crow-studio.png
 - **Status:** Done
 
+## 2.13 · Krom Studio case study: Linked, with a mesh-gradient figure
+- **Area:** Project pages
+- **Feedback:** Eugene asked to do the same for Krom Studio as for HiccupViews and Crow Studios, to use the pasted MeshGradientSVG component, and to build the story from his reading guide and project files.
+- **Change:**
+  - *Header:* "Case study / 03 · 2026 – 2027", the tagline "Research. Design. Development.", four facts (my role, the team by name, Krom Studio as client, status) and links to the live app and the public repository.
+  - *Figure band:* under the header, a floating mesh-gradient blob in Linked's own palette sits next to the service principle from the research: "You're safe to pause here. What would help you right now?" Its eyes follow the cursor.
+  - *14 chapters, with a sticky index:* overview, brief (with the main research question), research, problem framing, user journey, concept, interface design, my role, NFC wristbands, development, the live prototype in phone frames, testing, collaboration and reflection.
+  - *Evidence:* the team's design documents (audience map, help spectrum, Sara's journey, three concept directions, sitemap, wireframes, NFC sequence, request states), the Trello assignment chart, and three screenshots of the live app.
+  - *Accuracy:* "My role" lists Eugene's own commits in the team repository: NFC wristbands, Web Serial registration, the Vercel and Postgres backend, shared requests, feedback, and the phone-first redesign. Testing is stated honestly: automated tests cover every part, and user testing is planned before the project ends in January 2027.
+  - *Component:* the pasted component is in `components/ui/shader-svg.tsx` with the `@paper-design/shaders-react` package, rewritten for speed. The eyes follow the cursor without re-rendering React, the shader pauses off screen and under reduced motion, the shape is a CSS clip path instead of a canvas inside SVG `foreignObject`, and the blink moved from `styled-jsx` to the global stylesheet.
+- **Why:** The page now shows the whole project, from research to a live app, with Eugene's own part clearly marked.
+- **Files:** `components/ui/shader-svg.tsx` (new), `components/projects/wall-case-study.tsx`, `app/projects/[slug]/page.tsx`, `app/globals.css`, `data/projects.ts`, `package.json`, `package-lock.json`, `public/images/projects/krom-studio/` (new)
+- **Before:** –
+- **After:** docs/screenshots/after-krom-studio-top.png, docs/screenshots/after-krom-studio-nfc.png, docs/screenshots/after-krom-studio-mobile.png
+- **Status:** Done (user-testing results to add when available)
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

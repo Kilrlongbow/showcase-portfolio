@@ -2,6 +2,7 @@
 
 import { memo } from "react";
 import { CATEGORY_STYLE, FlashCardWall } from "@/components/ui/flashcard-wall";
+import { MeshGradientSVG } from "@/components/ui/shader-svg";
 import type { CaseStudy } from "@/data/projects";
 import { CaseStudyChapters, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,19 @@ const WallBand = memo(function WallBand({ wall }: { wall: NonNullable<CaseStudy[
   );
 });
 
+/** The animated figure beside a quote. Memoised for the same reason as the wall */
+const MascotBand = memo(function MascotBand({ mascot }: { mascot: NonNullable<CaseStudy["mascot"]> }) {
+  return (
+    <figure className="grid items-center gap-6 border-y border-border py-10 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-12 lg:py-14">
+      <MeshGradientSVG colors={mascot.colors} eyeColor={mascot.eyeColor} className="max-w-[160px] sm:max-w-[220px]" />
+      <div>
+        <blockquote className="font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl">{mascot.quote}</blockquote>
+        <figcaption className="mt-4 max-w-prose text-sm text-muted-foreground sm:text-base">{mascot.caption}</figcaption>
+      </div>
+    </figure>
+  );
+});
+
 /**
  * A full-width wall of flash cards under the header, then the chapters with
  * a sticky index beside them on desktop.
@@ -38,6 +52,7 @@ export function WallCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
   return (
     <>
       {wall && <WallBand wall={wall} />}
+      {caseStudy.mascot && <MascotBand mascot={caseStudy.mascot} />}
 
       <div className="mt-8 grid grid-cols-1 lg:mt-12 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="Chapters" className="hidden lg:block">

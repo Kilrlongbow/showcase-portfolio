@@ -134,10 +134,10 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
               )}
             </div>
           </header>
-          {project.caseStudy.wall ? (
-            <WallCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
-          ) : (
+          {project.caseStudy.reel ? (
             <ReelCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
+          ) : (
+            <WallCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
           )}
         </>
       ) : (
