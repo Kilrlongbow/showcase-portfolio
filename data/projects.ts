@@ -11,6 +11,35 @@ export interface ProjectSection {
   image?: ProjectImage;
 }
 
+export interface CaseStudyImage extends ProjectImage {
+  caption?: string;
+}
+
+export interface CaseStudyChapter {
+  id: string;
+  /** Short label for the chapter counter, e.g. "Visual identity" */
+  title: string;
+  heading: string;
+  body: string[];
+  /** Pull quote shown in large type */
+  quote?: string;
+  /** Small labelled steps shown as a flow, e.g. for a concept */
+  flow?: string[];
+  images?: CaseStudyImage[];
+  link?: { label: string; href: string };
+}
+
+/** Long-form case study with a looping photo reel beside the story */
+export interface CaseStudy {
+  kicker: string;
+  year: string;
+  tagline: string;
+  facts: { term: string; value: string }[];
+  links: { label: string; href: string }[];
+  reel: ProjectImage[];
+  chapters: CaseStudyChapter[];
+}
+
 export const disciplines = [
   {
     id: "ux-research",
@@ -57,6 +86,7 @@ export interface Project {
   /** First three are fanned out of the folder */
   images: ProjectImage[];
   sections: ProjectSection[];
+  caseStudy?: CaseStudy;
   /** Drafts show up in development only */
   draft?: boolean;
 }
@@ -100,6 +130,177 @@ const placeholderSections = (slug: string): ProjectSection[] => [
   },
 ];
 
+const hv = (file: string, alt: string, caption?: string, fit?: "contain"): CaseStudyImage => ({
+  src: `/images/projects/hiccupviews/${file}`,
+  alt,
+  ...(caption && { caption }),
+  ...(fit && { fit }),
+});
+
+const hiccupviewsCaseStudy: CaseStudy = {
+  kicker: "Selected project / 01",
+  year: "2026",
+  tagline: "Photography. Design. Technology.",
+  facts: [
+    { term: "Role", value: "Designer & developer" },
+    { term: "Type", value: "Independent project" },
+    { term: "Disciplines", value: "Brand, UX/UI, front-end, photography" },
+    { term: "Stack", value: "React, TypeScript, Tailwind, Framer Motion, Vercel" },
+  ],
+  links: [
+    { label: "Visit live site", href: "https://hiccupviews-portfolio.vercel.app" },
+    { label: "View code", href: "https://github.com/Kilrlongbow/hiccupviews-portfolio" },
+  ],
+  reel: [
+    hv("reel/klr05737.jpg", "Close portrait of a woman resting her cheek on her hand"),
+    hv("reel/dsc03575.jpg", "Crowd celebrating around a statue in a city square, red flares and smoke"),
+    hv("reel/klr00148.jpg", "Woman in a white jacket smiling in profile"),
+    hv("reel/dsc05842-2.jpg", "Two friends smiling with drinks at a warmly lit bar"),
+    hv("reel/klr00562.jpg", "Woman in glasses with newspaper text projected across her face"),
+    hv("reel/klr02129.jpg", "Two friends in glitter laughing at a party"),
+    hv("reel/klr03810.jpg", "Man with sunglasses and a man bun in warm golden light"),
+    hv("reel/klr01235.jpg", "Three friends in costume under pink light, one in a skull mask"),
+    hv("reel/klr08956.jpg", "Woman with curly hair in a white sweatshirt"),
+    hv("reel/dsc06051-2.jpg", "Two friends making peace signs in a neon-lit bar"),
+    hv("reel/klr04543.jpg", "Man in a purple hoodie crouching, looking into the camera"),
+    hv("reel/klr00175.jpg", "Man in a bandana mid-dance at a party"),
+    hv("reel/klr09951.jpg", "Man in round sunglasses in sunlight"),
+    hv("reel/klr01135.jpg", "Woman in a corset and white blouse at a dark party"),
+    hv("reel/klr02013.jpg", "Black-and-white photo of two friends, one winking"),
+    hv("reel/dsc05702.jpg", "Couple kissing in a bar lit by warm and neon light"),
+  ],
+  chapters: [
+    {
+      id: "overview",
+      title: "Overview",
+      heading: "From a photography page to a creative identity.",
+      body: [
+        "Hiccupviews started as my Instagram page: a place to document people, moments and experiences from my perspective.",
+        "In this project I turned it into a brand with its own visual language and website. I did the research, identity, photography, interface design and front-end development myself, from the first idea to a live site.",
+      ],
+      images: [hv("v2-scroll-hero.jpg", "The Hiccupviews website hero: the handwritten logo inside a ring of photos", "The finished website: the logo surrounded by a ring of photos.")],
+    },
+    {
+      id: "challenge",
+      title: "Challenge",
+      heading: "Moving beyond social media.",
+      body: [
+        "On Instagram I had little control over how the brand was experienced or how its services were explained. There was no place that brought the personality, photography and offer together.",
+      ],
+      quote:
+        "How might I turn an existing photography page into a distinctive creative brand through strategic design, visual storytelling and digital development?",
+    },
+    {
+      id: "research",
+      title: "Research & strategy",
+      heading: "Understanding the opportunity.",
+      body: [
+        "I looked at how photography brands present themselves, how image-led websites structure their content, and how technology like AR can extend a photograph.",
+        "That set the direction: authentic, simple and story-led. Hiccupviews became a studio that captures and designs visual experiences for people, brands and events, with room to grow into film and interactive work.",
+      ],
+      images: [
+        hv("moodboard-1.jpg", "Moodboard in deep red and black with magazine layouts and portrait photography", "Moodboard: deep reds, editorial layouts, close portraits."),
+        hv("moodboard-2.jpg", "Black-and-white moodboard with streetwear portraits and poster typography", "Moodboard: monochrome, poster type, street style."),
+      ],
+    },
+    {
+      id: "identity",
+      title: "Visual identity",
+      heading: "A distinctive visual signature.",
+      body: [
+        "I tested typefaces, letterforms and camera and eye symbols. Plain type felt too generic, so I drew a cursive, illustrated H, which gave the identity the personal touch it needed.",
+        "Paired with a neutral, gallery-like palette and one red accent, the identity lets the photography lead. Inter carries the website; Gill Sans gives the brand documents an editorial feel.",
+      ],
+      images: [
+        hv("logo-type-tests.png", "Sheet of typeface tests for the Hiccupviews name with camera and eye icons", "Type and symbol tests.", "contain"),
+        hv("logo-iterations.png", "Grid of handwritten Hiccupviews logo iterations with an eye in the letter o", "Handwritten iterations.", "contain"),
+        hv("logo-final.png", "Final Hiccupviews logo: a handwritten wordmark with a large cursive H and an eye above the name", "The final logo.", "contain"),
+        hv("palette.png", "Colour palette: light grey, deep red, off-white and dark wine red", "Palette: neutrals with a red accent.", "contain"),
+      ],
+    },
+    {
+      id: "ux",
+      title: "UX & interface",
+      heading: "Designing the digital experience.",
+      body: [
+        "I tried several sitemaps before settling on a focused structure: home, work, services, about and contact, with room for future services.",
+        "I sketched layouts by hand first, without worrying about styling or code, then turned the strongest ideas into digital wireframes.",
+      ],
+      images: [
+        hv("sitemap-early.png", "Early sitemap: home branching to about, portfolio with three projects, and contact", "An early, simple sitemap.", "contain"),
+        hv("sitemap-final.png", "Final sitemap: home branching to work, services, pricing, about, blog and contact", "The final structure, with room to grow.", "contain"),
+        hv("sketch-scroll.jpg", "Hand-drawn wireframe of a full-screen image that scrolls into the services list", "Sketch: a full-screen image that scrolls into the services.", "contain"),
+        hv("wireframe-image-led.png", "Digital wireframe of an image-led homepage with a headline and image reveals", "Digital wireframe of the image-led homepage.", "contain"),
+      ],
+    },
+    {
+      id: "development",
+      title: "Development",
+      heading: "Translating design into a working website.",
+      body: [
+        "I built the site in React and TypeScript with Vite and Tailwind, and used Framer Motion and Lenis for scroll-based animation and smooth transitions.",
+        "I studied component libraries like 21st.dev and adapted their interactions to the Hiccupviews look, then deployed the site on Vercel.",
+      ],
+      images: [
+        hv("v1-home.jpg", "Version 1 homepage: the name Hiccup views over a dark photo of confetti at a concert", "Version 1: a dark, photo-filled hero."),
+        hv("v2-dark-sphere.jpg", "Version 2 homepage in dark mode with photos floating in a 3D sphere", "Version 2: photos floating in a 3D sphere."),
+      ],
+    },
+    {
+      id: "photography",
+      title: "Photography",
+      heading: "Creating the content behind the experience.",
+      body: [
+        "The photography is my own. For the first version I focused on portraits and events, two very different settings that share one thing: real, unposed human connection.",
+        "Because I made both the images and the platform, the content, identity and interface work as one.",
+      ],
+      images: [
+        hv("photo-portrait.jpg", "Woman in a denim top posing against a white car in a parking garage", "Portraits."),
+        hv("photo-event.jpg", "Crowd in red celebrating around a statue in a city square, under red flare smoke", "Events."),
+      ],
+    },
+    {
+      id: "iteration",
+      title: "Iteration",
+      heading: "Refining the experience.",
+      body: [
+        "Each step from sketch to wireframe to code showed where to cut. I asked how much text was really needed, how to group the photos and when an animation helps rather than distracts.",
+        "The dark sphere became a light, calmer homepage with a clear tagline and two actions: view the portfolio or book a shoot.",
+      ],
+      images: [
+        hv("v2-white.jpg", "Light version of the homepage with floating photos, the tagline and buttons to view the portfolio or book a shoot", "The refined light homepage with clear calls to action."),
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Outcome",
+      heading: "Bringing the identity to life.",
+      body: [
+        "Hiccupviews now has a visual identity, a clear creative direction and its own live website, independent of Instagram.",
+        "The project brings brand strategy, visual identity, photography, UX/UI design and front-end development together in one experience.",
+      ],
+      link: { label: "Visit the live site", href: "https://hiccupviews-portfolio.vercel.app" },
+    },
+    {
+      id: "future",
+      title: "Future exploration",
+      heading: "Beyond the static image.",
+      body: [
+        "A concept I researched but have not built yet: augmented reality that turns a printed photo into a trigger for video, animation or sound, revealing the story behind the moment.",
+      ],
+      flow: ["Printed photo", "Image recognition", "Video, sound or animation"],
+    },
+    {
+      id: "reflection",
+      title: "Reflection",
+      heading: "From concept to experience.",
+      body: [
+        "I took this project from idea to live product on my own. It taught me how design decisions and technical limits shape each other, and that a site is never finished: I treat it as a product that keeps improving through feedback.",
+      ],
+    },
+  ],
+};
+
 const allProjects: Project[] = [
   {
     slug: "hiccupviews",
@@ -107,10 +308,11 @@ const allProjects: Project[] = [
     color: "#C1121F",
     ink: "#C1121F",
     discipline: "visual-design",
-    contents: ["Problem", "Research", "Brand & website", "Result"],
+    contents: ["Research & strategy", "Visual identity", "UX & interface", "Development", "Photography"],
     summary:
-      "My photography brand, grown from an Instagram page into a visual storytelling studio with its own identity and website.",
-    meta: { role: "Photographer, designer & developer", stack: "React, TypeScript, Tailwind, Vite", duration: "Spring 2026" },
+      "An independent project that turned my photography page into a multidisciplinary brand: research, visual identity, interface design and front-end development in one live website.",
+    meta: { role: "Designer & developer", stack: "React, TypeScript, Tailwind, Vite", duration: "Spring 2026" },
+    caseStudy: hiccupviewsCaseStudy,
     images: [
       pic("hiccupviews-1.png", "The HiccupViews logo: a handwritten wordmark with an eye", "contain"),
       pic("hiccupviews-2.jpg", "Hand-drawn wireframes for the HiccupViews website", "contain"),

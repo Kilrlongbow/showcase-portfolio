@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ReelCaseStudy } from "@/components/projects/reel-case-study";
 import { disciplines, getProject, isPlaceholder, projects } from "@/data/projects";
 import { FullWidthDivider } from "@/components/projects/full-width-divider";
 import { ProjectTile } from "@/components/projects/project-tile";
@@ -81,57 +82,112 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
         </ol>
       </nav>
 
-      <header className="pt-6 pb-12 text-center sm:pb-16" style={{ "--folder": project.color } as React.CSSProperties}>
-        <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl" style={{ color: project.ink }}>
-          {project.title}
-        </h1>
-        {!isPlaceholder(project.summary) && (
-          <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed">{project.summary}</p>
-        )}
-        <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
-          {[
-            ["Role", project.meta.role],
-            ["Stack", project.meta.stack],
-            ["Duration", project.meta.duration],
-          ].map(([term, value]) => (
-            <div key={term} className="border-t-4 pt-2" style={{ borderColor: project.color }}>
-              <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{term}</dt>
-              <dd className="mt-1 font-semibold">{value}</dd>
+      {project.caseStudy ? (
+        <>
+          <header className="pt-6 pb-10 sm:pb-14">
+            <p className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+              {project.caseStudy.kicker}
+              <span aria-hidden="true" className="mx-2 text-flag">
+                /
+              </span>
+              {project.caseStudy.year}
+            </p>
+            <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl" style={{ color: project.ink }}>
+                {project.title}.
+              </h1>
+              <p className="font-heading text-2xl sm:text-3xl lg:pb-4">{project.caseStudy.tagline}</p>
             </div>
-          ))}
-        </dl>
-      </header>
-
-      <div className="flex flex-col">
-        {project.sections.map((section, i) => (
-          <section
-            key={section.heading}
-            className="reveal grid grid-cols-1 items-center gap-6 py-6 md:grid-cols-2 md:gap-10 md:py-10"
-          >
-            {section.image && (
-              <div
-                className={cn(
-                  "relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted",
-                  i % 2 === 1 && "md:order-2",
-                )}
-              >
-                <Image
-                  src={section.image.src}
-                  alt={section.image.alt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  unoptimized={section.image.src.endsWith(".svg")}
-                  className={section.image.fit === "contain" ? "object-contain p-3" : "object-cover"}
-                />
-              </div>
+            <p className="mt-6 max-w-3xl text-xl leading-relaxed">{project.summary}</p>
+            <div className="mt-8 flex flex-col gap-6 border-t border-border pt-6 lg:flex-row lg:items-end lg:justify-between">
+              <dl className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
+                {project.caseStudy.facts.map(({ term, value }) => (
+                  <div key={term}>
+                    <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{term}</dt>
+                    <dd className="mt-1 font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="flex flex-wrap gap-3">
+                {project.caseStudy.links.map((link, i) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={cn(
+                        "inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none",
+                        i === 0
+                          ? "bg-space text-papaya hover:bg-flag"
+                          : "border border-border hover:border-space hover:text-flag",
+                      )}
+                    >
+                      {link.label}
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </header>
+          <ReelCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
+        </>
+      ) : (
+        <>
+          <header className="pt-6 pb-12 text-center sm:pb-16" style={{ "--folder": project.color } as React.CSSProperties}>
+            <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl" style={{ color: project.ink }}>
+              {project.title}
+            </h1>
+            {!isPlaceholder(project.summary) && (
+              <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed">{project.summary}</p>
             )}
-            <div className={cn("rounded-xl bg-background p-6 md:p-8", i % 2 === 1 && "md:order-1")}>
-              <h2 className="font-heading text-3xl sm:text-4xl">{section.heading}</h2>
-              <p className="mt-3 text-lg leading-relaxed">{section.body}</p>
-            </div>
-          </section>
-        ))}
-      </div>
+            <dl className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
+              {[
+                ["Role", project.meta.role],
+                ["Stack", project.meta.stack],
+                ["Duration", project.meta.duration],
+              ].map(([term, value]) => (
+                <div key={term} className="border-t-4 pt-2" style={{ borderColor: project.color }}>
+                  <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{term}</dt>
+                  <dd className="mt-1 font-semibold">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </header>
+
+          <div className="flex flex-col">
+            {project.sections.map((section, i) => (
+              <section
+                key={section.heading}
+                className="reveal grid grid-cols-1 items-center gap-6 py-6 md:grid-cols-2 md:gap-10 md:py-10"
+              >
+                {section.image && (
+                  <div
+                    className={cn(
+                      "relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted",
+                      i % 2 === 1 && "md:order-2",
+                    )}
+                  >
+                    <Image
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      unoptimized={section.image.src.endsWith(".svg")}
+                      className={section.image.fit === "contain" ? "object-contain p-3" : "object-cover"}
+                    />
+                  </div>
+                )}
+                <div className={cn("rounded-xl bg-background p-6 md:p-8", i % 2 === 1 && "md:order-1")}>
+                  <h2 className="font-heading text-3xl sm:text-4xl">{section.heading}</h2>
+                  <p className="mt-3 text-lg leading-relaxed">{section.body}</p>
+                </div>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
 
       {/* Previous and next, then a grid of other projects to keep exploring */}
       <nav aria-label="Previous and next project" className="mt-16 grid grid-cols-2 gap-4">

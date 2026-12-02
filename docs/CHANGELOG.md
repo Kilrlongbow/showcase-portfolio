@@ -196,6 +196,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-grid-projects-desktop.png, docs/screenshots/after-grid-case-bottom.png
 - **Status:** Done
 
+## 2.5 · HiccupViews case study with a looping photo reel
+- **Area:** Project pages
+- **Feedback:** Eugene asked to restructure the HiccupViews page so it shows what the project really was, with the photos looping endlessly while the story scrolls, using the HaloReel component and the full project narrative.
+- **Change:** HiccupViews now has its own long-form case study. *Header:* "Selected project / 01 · 2026", the title, the tagline "Photography. Design. Technology.", the summary, four facts (role, type, disciplines, stack) and links to the live site and the code. *Body:* on desktop a ring of 16 of Eugene's own photos turns on its own in a sticky column on the left, running out to the screen edge, while 11 chapters scroll on the right (overview, challenge, research & strategy, visual identity, UX & interface, development, photography, iteration, outcome, future exploration, reflection). Beside the ring a large counter shows the chapter in view ("06 / 11 · Development"). On phones the full ring sits as a band above the chapters. Each chapter has a short text and real evidence from the project files: moodboards, logo tests and the final logo, the colour palette, sitemaps, a hand-drawn and a digital wireframe, V1 and V2 screenshots, and photos. The AR chapter is clearly labelled "Concept, not built yet". The ring can also be dragged or turned with the arrow keys, pauses on hover, and stays still under reduced motion. The other case studies keep their layout. The reel is the HaloReel component, added under `components/ui/` (the shadcn location for reusable building blocks); missing prop types were added, and it uses `next/image`.
+- **Why:** The project is the strongest proof that Eugene can take an idea from research to a live product. Showing the process with real evidence, while the photography stays in view the whole time, tells that story far better than four short paragraphs.
+- **Files:** `components/ui/halo-reel.tsx` (new), `components/projects/reel-case-study.tsx` (new), `app/projects/[slug]/page.tsx`, `data/projects.ts`, `public/images/projects/hiccupviews/` (new)
+- **Before:** docs/screenshots/after-grid-case-top.png
+- **After:** docs/screenshots/after-reel-hiccupviews-top.png, docs/screenshots/after-reel-hiccupviews-scroll.png, docs/screenshots/after-reel-hiccupviews-mobile.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.
