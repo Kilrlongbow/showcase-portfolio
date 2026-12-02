@@ -206,6 +206,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-reel-hiccupviews-top.png, docs/screenshots/after-reel-hiccupviews-scroll.png, docs/screenshots/after-reel-hiccupviews-mobile.png
 - **Status:** Done
 
+## 2.6 · Crow Studio case study with a wall of question cards
+- **Area:** Project pages
+- **Feedback:** Eugene asked to fix up the Crow Studio project the same way as HiccupViews: use the AssistantWall component as the template for the example cards, use his written project overview, and pull evidence from his own project files. Choices: call the game Kauwe Bende, show the game's real question cards on the wall, and place the wall as a full-width band.
+- **Change:** Crow Studio now has its own long-form case study. *Header:* "Case study / 02 · 2026", the tagline "Branding. Strategy. Collaboration.", a new summary and four facts (my role, team, stakeholder, disciplines). *Wall:* a full-width band of frosted glass cards in the Crow Studio palette (navy, violet, pink) with a "crow" badge, cycling through 12 real questions from the Kauwe Bende deck. A card can be clicked to bring it to the centre; it stays still under reduced motion; screen readers get the questions as a plain list. *Story:* 15 chapters following the recommended structure (overview, stakeholder, establishing the agency, my role, research, naming & symbolism, strategy, visual identity, applications, guidelines, testing, collaboration, outcome, reflection, and the next chapter: Kauwe Bende), with evidence from the brand guide, branding iterations, team SWOT, team charter, card sheets and user-testing report. On desktop a sticky chapter index beside the story shows where you are and jumps to any chapter. The chapter layout is now one shared component, so HiccupViews and Crow Studio match. The AssistantWall component was added under `components/ui/`; its broken line breaks were repaired, refs are synced after render, the noise texture is made after mount (no hydration mismatch), it uses the site font, and a `decorative` option keeps its repeated cards out of the keyboard order.
+- **Why:** The page now shows that the project was more than a game: Eugene helped build a whole agency identity, and the cards on the wall show the product that identity led to.
+- **Files:** `components/ui/assistant-wall.tsx` (new), `components/projects/wall-case-study.tsx` (new), `components/projects/case-study-chapter.tsx` (new), `components/projects/reel-case-study.tsx`, `app/projects/[slug]/page.tsx`, `data/projects.ts`, `public/images/projects/crow-studio/` (new)
+- **Before:** –
+- **After:** docs/screenshots/after-wall-crow-studio-desktop.png, docs/screenshots/after-wall-crow-studio-chapters.png, docs/screenshots/after-wall-crow-studio-mobile.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

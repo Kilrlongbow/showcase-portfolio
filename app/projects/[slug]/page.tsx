@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { ReelCaseStudy } from "@/components/projects/reel-case-study";
+import { WallCaseStudy } from "@/components/projects/wall-case-study";
 import { disciplines, getProject, isPlaceholder, projects } from "@/data/projects";
 import { FullWidthDivider } from "@/components/projects/full-width-divider";
 import { ProjectTile } from "@/components/projects/project-tile";
@@ -108,6 +109,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
                   </div>
                 ))}
               </dl>
+              {project.caseStudy.links && (
               <ul className="flex flex-wrap gap-3">
                 {project.caseStudy.links.map((link, i) => (
                   <li key={link.href}>
@@ -129,9 +131,14 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
                   </li>
                 ))}
               </ul>
+              )}
             </div>
           </header>
-          <ReelCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
+          {project.caseStudy.wall ? (
+            <WallCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
+          ) : (
+            <ReelCaseStudy caseStudy={project.caseStudy} color={project.color} ink={project.ink} />
+          )}
         </>
       ) : (
         <>

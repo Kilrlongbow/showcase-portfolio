@@ -23,8 +23,14 @@ export interface CaseStudyChapter {
   body: string[];
   /** Pull quote shown in large type */
   quote?: string;
+  /** Short items shown as a two-column list */
+  list?: string[];
   /** Small labelled steps shown as a flow, e.g. for a concept */
   flow?: string[];
+  /** Accessible name of the flow */
+  flowLabel?: string;
+  /** Small note under the flow */
+  flowNote?: string;
   images?: CaseStudyImage[];
   link?: { label: string; href: string };
 }
@@ -35,8 +41,16 @@ export interface CaseStudy {
   year: string;
   tagline: string;
   facts: { term: string; value: string }[];
-  links: { label: string; href: string }[];
-  reel: ProjectImage[];
+  links?: { label: string; href: string }[];
+  /** Looping photo ring beside the chapters */
+  reel?: ProjectImage[];
+  /** Full-width wall of frosted cards above the chapters */
+  wall?: {
+    badge: string;
+    caption: string;
+    messages: string[];
+    colors: { background: string; glow: string; haze: string; glass: string; accent: string; text: string };
+  };
   chapters: CaseStudyChapter[];
 }
 
@@ -289,6 +303,8 @@ const hiccupviewsCaseStudy: CaseStudy = {
         "A concept I researched but have not built yet: augmented reality that turns a printed photo into a trigger for video, animation or sound, revealing the story behind the moment.",
       ],
       flow: ["Printed photo", "Image recognition", "Video, sound or animation"],
+      flowLabel: "Concept flow",
+      flowNote: "Concept, not built yet",
     },
     {
       id: "reflection",
@@ -296,6 +312,227 @@ const hiccupviewsCaseStudy: CaseStudy = {
       heading: "From concept to experience.",
       body: [
         "I took this project from idea to live product on my own. It taught me how design decisions and technical limits shape each other, and that a site is never finished: I treat it as a product that keeps improving through feedback.",
+      ],
+    },
+  ],
+};
+
+const cs = (file: string, alt: string, caption?: string, fit: "contain" | undefined = "contain"): CaseStudyImage => ({
+  src: `/images/projects/crow-studio/${file}`,
+  alt,
+  ...(caption && { caption }),
+  ...(fit && { fit }),
+});
+
+const crowStudioCaseStudy: CaseStudy = {
+  kicker: "Case study / 02",
+  year: "2026",
+  tagline: "Branding. Strategy. Collaboration.",
+  facts: [
+    { term: "My role", value: "Graphic designer, photographer & presenter" },
+    { term: "Team", value: "5 ICT & Media Design students" },
+    { term: "Stakeholder", value: "JoinUs Foundation" },
+    { term: "Disciplines", value: "Branding, strategy, creative direction" },
+  ],
+  wall: {
+    badge: "crow",
+    caption: "Question cards from Kauwe Bende, the conversation game we made for JoinUs. Click a card to bring it to the centre.",
+    messages: [
+      "What song always lifts your mood?",
+      "What is your favourite childhood memory?",
+      "What hobby would you start tomorrow?",
+      "What place do you want to visit most?",
+      "What's your comfort food after a long day?",
+      "What do you value most in friendships?",
+      "If your life was a meme, what would the caption say?",
+      "What's the best piece of advice you've ever received?",
+      "What is a place that holds special meaning to you?",
+      "What makes you feel at home anywhere you go?",
+      "What goal excites you right now?",
+      "Share a moment you felt proud of yourself.",
+    ],
+    colors: {
+      background: "#17172B",
+      glow: "#DF58C1",
+      haze: "#614DAA",
+      glass: "#6E6AB0",
+      accent: "#0E4053",
+      text: "#F1F4FE",
+    },
+  },
+  chapters: [
+    {
+      id: "overview",
+      title: "Project overview",
+      heading: "Building a creative agency with a purpose.",
+      body: [
+        "Crow Studios is the creative media agency five ICT & Media Design students at Fontys set up for the Media Creation challenge. We had to form our own agency, give it a professional identity and use it to take on a real social challenge.",
+        "We built everything from scratch: the name, brand identity, mission, vision, communication and creative direction, around the theme \"Social Experiences for Students in Need\".",
+      ],
+      images: [cs("team-and-sketches.jpg", "Illustrated portraits of the five team members above a whiteboard of bird-themed name and logo sketches", "The five of us, and the first whiteboard of name ideas.")],
+    },
+    {
+      id: "stakeholder",
+      title: "The stakeholder",
+      heading: "Designing for meaningful social connections.",
+      body: [
+        "JoinUs is a Dutch foundation that tackles loneliness among young people and helps them build meaningful social connections.",
+        "Working with them gave our agency a real context. We had to understand what stops young people from joining in and talking to strangers, and how interactive media could make that first step easier. That meant looking at the challenge from a human side, not only a design side.",
+      ],
+    },
+    {
+      id: "establishing",
+      title: "Establishing Crow Studios",
+      heading: "Five individuals. One creative vision.",
+      body: [
+        "Before we could help JoinUs, we had to decide who we were. Each of us brought different skills, so we turned them into one shared identity that would guide how we worked and communicated.",
+      ],
+      list: [
+        "A distinctive name and visual identity",
+        "A shared mission, vision and values",
+        "A consistent creative direction",
+        "Clear roles and responsibilities",
+        "A professional way of working together",
+        "Brand guidelines for all future work",
+      ],
+    },
+    {
+      id: "my-role",
+      title: "My role",
+      heading: "Graphic designer, photographer and presenter.",
+      body: [
+        "In the team charter I took on graphic design, photography, presenting and part of the documentation.",
+        "I led the name and logo exploration: sketching bird-based names, researching their symbolism and designing a logo concept of my own. When the group chose another logo, I worked out the palette options and homepage variants that went into the brand guide.",
+      ],
+      images: [cs("eugene-swot.jpg", "Eugene's personal SWOT: strengths vision-first thinking and graphic design, weaknesses self-dependence and time management", "My personal SWOT, written at the start of the project.")],
+    },
+    {
+      id: "research",
+      title: "Research & discovery",
+      heading: "Learning how creative studios present themselves.",
+      body: [
+        "I collected the visual language of other creative studios in mood boards: bold type, dark backgrounds and bright accents.",
+        "Next to the visuals we researched what a crow stands for, so the identity would have a reason behind it and not just a look.",
+      ],
+      images: [cs("moodboards.jpg", "Mood board of creative studio branding with bold typography and bright accents on dark backgrounds", "Mood board of studio identities that shaped our direction.")],
+    },
+    {
+      id: "naming",
+      title: "Naming & symbolism",
+      heading: "Giving visibility to overlooked experiences.",
+      body: [
+        "We explored parrots, ravens and birds in general. Parrot felt too playful and raven too dark. Crow was the balance: intelligent, observant and social, but often misunderstood.",
+        "That made it fit the challenge. Young people who feel lonely often have experiences others don't see. The crow became our philosophy: look beyond what is visible before you design.",
+      ],
+      quote: "On the outside, a crow is seen as a harbinger of death. On the inside, crows are smart, social, playful creatures.",
+      images: [cs("name-sketches.jpg", "Hand-drawn sketches of names such as Social Studios, Bird Studio, Raven Studio, Parrot Studio and Crow Studio", "Name sketches: social, bird, raven, parrot and crow.")],
+    },
+    {
+      id: "strategy",
+      title: "Brand strategy",
+      heading: "Mission, vision and values.",
+      body: [
+        "Our mission: build something that brings people together through shared experiences. Our vision: a social tool that stays relevant and useful for years.",
+        "Four values kept the team on track: punctuality, communication, respecting deadlines and being creative.",
+      ],
+      images: [cs("guide-values.jpg", "Brand guide slide listing the four values next to the mascot asking What is Crow Studio?", "Our values, as they appear in the brand guide.")],
+    },
+    {
+      id: "identity",
+      title: "Visual identity",
+      heading: "From a realistic crow to a bold mark.",
+      body: [
+        "My own concept paired a realistic crow with a handwritten \"Crow Studio\" wordmark and an orange and red palette. It had energy, but the group chose Jannes's simpler crow mark because it was more robust at small sizes.",
+        "I then tested lockups, layouts and palettes around that mark. We settled on navy, violet and pink, with Krona One for headings and Kufam for text.",
+      ],
+      images: [
+        cs("eugene-logo-concept.jpg", "Eugene's logo concept: a realistic crow illustration with a handwritten Crow Studio wordmark and an orange palette", "My first concept, with its own palette."),
+        cs("logo-lockups.jpg", "Five lockups of the final crow mark with the Crow Studios wordmark in different arrangements", "Lockups of the chosen crow mark."),
+        cs("palette-iterations.jpg", "Three palette options: Black and Gold Elegance, Dark Enchantment in pink and navy, and a gold and wine variant", "Palette iterations I made for the group."),
+      ],
+    },
+    {
+      id: "applications",
+      title: "Brand applications",
+      heading: "Seeing the identity at work.",
+      body: [
+        "To test the identity in context, I mocked up homepage variations in each palette, from navy to wine red to pink. Gianmarco designed our mascot Crowine, a shy introvert in a crow hat, for promotional material.",
+      ],
+      images: [
+        cs("homepage-variants.jpg", "Homepage mockups for Crow Studios in navy, wine red and pink colour variations", "Homepage variations in each palette."),
+        cs("guide-mascot.jpg", "Brand guide slide with the rules for the mascot Crowine and her character sheet", "Mascot rules for Crowine."),
+      ],
+    },
+    {
+      id: "guidelines",
+      title: "Brand guidelines",
+      heading: "One system the whole team could use.",
+      body: [
+        "Everything came together in a brand guide: how to use the logo, the colour palette, the fonts, the mascot and which file types to deliver. It meant anyone on the team could make work that looked like Crow Studios.",
+      ],
+      images: [
+        cs("guide-logo-usage.jpg", "Brand guide slide showing correct use of the crow logo in black and white", "Logo usage."),
+        cs("guide-palette.jpg", "Brand guide colour palette: off-white, deep navy, violet, pink, teal and blue", "Colour palette."),
+        cs("guide-fonts.jpg", "Brand guide slide with the fonts Kufam for text and Krona One for headings", "Typography."),
+      ],
+    },
+    {
+      id: "iterations",
+      title: "Testing & iterations",
+      heading: "Letting feedback decide.",
+      body: [
+        "We didn't pick the name or logo on our own taste. We presented the options to classmates, listened to their reactions and let the feedback decide. My own logo didn't make it, and that was the right call: the final mark is simpler and stronger.",
+      ],
+      flow: ["Bird names sketched", "Feedback from classmates", "Crow Studios chosen", "Logo, palette and UI variants"],
+      flowLabel: "How the identity was decided",
+    },
+    {
+      id: "collaboration",
+      title: "Creative collaboration",
+      heading: "A team contract we actually used.",
+      body: [
+        "We wrote a team charter and contract with roles, ways of working and consequences, so five people could work as one studio.",
+      ],
+      list: [
+        "Stand-up every Monday, stand-down every Thursday",
+        "Discord to talk, Teams for files",
+        "Trello for tasks, GitLab for code",
+        "Own branches, merge when finished",
+        "Files in shared formats and folders",
+        "A two-strike system for missed agreements",
+      ],
+    },
+    {
+      id: "outcome",
+      title: "Final outcome",
+      heading: "A complete agency identity.",
+      body: [
+        "Crow Studios ended up with a name with meaning, a logo, palette and type system, a mascot, a brand guide, a team charter and a clear mission. That foundation is what we took into the JoinUs challenge.",
+      ],
+    },
+    {
+      id: "reflection",
+      title: "Personal reflection",
+      heading: "What I learned about working as a studio.",
+      body: [
+        "I learned that a brand needs a reason before a look, and that letting go of my own concept made the result better.",
+        "I also learned to be honest about how I work. I am strongest when I can set the creative direction early, and I want to join planning sooner and ask for feedback more often, instead of working alone and showing my work late.",
+      ],
+      quote: "I should lean into my strengths of being a vision-first creative: defining direction, feeling and outcome before execution.",
+    },
+    {
+      id: "kauwe-bende",
+      title: "Next chapter: Kauwe Bende",
+      heading: "From agency to a game that gets people talking.",
+      body: [
+        "With the agency in place, we built our answer for JoinUs. It started as a phone game that matched players by their answers, and grew into Kauwe Bende (\"crow gang\"), a card game that keeps phones away.",
+        "Each card has a colour category (positive, reflective, future or competitive) and a symbol (crow, feather, stick or egg). You play a card that matches the colour or symbol on the pile and answer its question. We tested it in three sessions with 13 players. Every session got people talking; the feedback was to make it less like Uno, with stranger questions and more action cards.",
+      ],
+      flow: ["Match the colour or symbol", "Answer the card", "Talk"],
+      flowLabel: "How a turn works",
+      images: [
+        cs("cards-positive.jpg", "Sheet of yellow Positive question cards from Kauwe Bende with crow, feather, stick and egg symbols", "Positive cards, ready to print.", undefined),
+        cs("cards-reflective.jpg", "Sheet of blue Reflective question cards from Kauwe Bende", "Reflective cards.", undefined),
       ],
     },
   ],
@@ -344,10 +581,11 @@ const allProjects: Project[] = [
     color: "#003049",
     ink: "#003049",
     discipline: "interaction",
-    contents: ["Problem", "Research", "Game prototype", "Result"],
+    contents: ["Agency", "Brand strategy", "Visual identity", "Kauwe Bende"],
     summary:
-      "Our student media agency. For the JoinUs Foundation we made an icebreaker game that helps young people start real conversations.",
-    meta: { role: "Concept & research (team of 5)", stack: "HTML, CSS, JavaScript", duration: "Spring 2026" },
+      "The creative agency five of us built from scratch: name, brand identity, strategy and team agreements, then used to make Kauwe Bende, a conversation card game for the JoinUs Foundation.",
+    meta: { role: "Graphic designer, photographer & presenter (team of 5)", stack: "Illustrator, Figma, HTML, CSS, JavaScript", duration: "Spring 2026" },
+    caseStudy: crowStudioCaseStudy,
     images: [
       pic("crow-studio-1.jpg", "Crow Studio brand guide page with the team values and the mascot Crowine", "contain"),
       pic("crow-studio-2.jpg", "JoinUs game: creating your character", "contain"),
