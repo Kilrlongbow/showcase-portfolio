@@ -226,6 +226,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** –
 - **Status:** Done
 
+## 2.8 · Flash cards instead of assistant cards
+- **Area:** Project pages
+- **Feedback:** Eugene asked to scrap the frosted "assistant" card design, keep the card animation, redesign the cards as flash cards, and not make it slow.
+- **Change:** The AssistantWall is removed. A new `FlashCardWall` keeps its staggered hand-off motion (cards leave a beat after each other, with motion blur that settles into crisp type), but every card is now a Kauwe Bende flash card: a thick border in the category colour from the printed deck (yellow Positive, blue Reflective, green Future, red Competitive), a white face with the category label and the card's symbol (crow, feather, stick or egg), the question in bold, and the deck name with the symbol upside down at the foot, like a playing card. Cards rest at a slight tilt, like a spread deck, and straighten and lift on hover. The motion runs twice as fast as the original (speed 2) and a new card comes to the centre every 3 seconds instead of every 10. The deck grew to 16 real questions (four per category), and cards are placed so the same question never appears twice on screen and neighbouring cards always differ in colour. The glass, glow and microphone details of the assistant design are gone.
+- **Why:** Flash cards show what the game actually looks like, and the quicker rhythm keeps the band lively instead of drifting.
+- **Files:** `components/ui/flashcard-wall.tsx` (new), `components/ui/assistant-wall.tsx` (removed), `components/projects/wall-case-study.tsx`, `data/projects.ts`
+- **Before:** docs/screenshots/after-wall-crow-studio-desktop.png
+- **After:** docs/screenshots/after-flashcards-crow-studio-desktop.png, docs/screenshots/after-flashcards-crow-studio-mobile.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

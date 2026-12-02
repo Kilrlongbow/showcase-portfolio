@@ -1,12 +1,12 @@
 "use client";
 
-import { AssistantWall } from "@/components/ui/assistant-wall";
+import { CATEGORY_STYLE, FlashCardWall } from "@/components/ui/flashcard-wall";
 import type { CaseStudy } from "@/data/projects";
 import { CaseStudyChapterSection, pad, useActiveChapter } from "@/components/projects/case-study-chapter";
 import { cn } from "@/lib/utils";
 
 /**
- * A full-width wall of frosted cards under the header, then the chapters with
+ * A full-width wall of flash cards under the header, then the chapters with
  * a sticky index beside them on desktop.
  */
 export function WallCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy; color: string; ink: string }) {
@@ -19,20 +19,15 @@ export function WallCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
         <figure className="relative">
           {/* Breaks out of the content column to the full screen width */}
           <div className="relative left-1/2 h-[420px] w-screen -translate-x-1/2 sm:h-[520px] lg:h-[600px]">
-            <AssistantWall
-              decorative
-              messages={wall.messages}
-              badge={wall.badge}
-              placeholder="Your answer..."
-              interval={6}
-              {...wall.colors}
-            />
+            <FlashCardWall decorative cards={wall.cards} />
           </div>
           <figcaption className="mt-3 text-sm text-muted-foreground">{wall.caption}</figcaption>
           {/* The wall itself is visual; this is the same content for screen readers */}
           <ul className="sr-only">
-            {wall.messages.map((message) => (
-              <li key={message}>{message}</li>
+            {wall.cards.map((card) => (
+              <li key={card.question}>
+                {CATEGORY_STYLE[card.category].label}: {card.question}
+              </li>
             ))}
           </ul>
         </figure>
