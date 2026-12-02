@@ -26,8 +26,6 @@ export function ReelCaseStudy({ caseStudy, color, ink }: { caseStudy: CaseStudy;
           cardWidth={isDesktop ? 170 : 120}
           cardHeight={isDesktop ? 230 : 160}
           minScale={0.4}
-          // Fewer cards per frame keeps the turn smooth on slower machines
-          maxCards={24}
           radiusXRatio={isDesktop ? 0.5 : 0.36}
           radiusYRatio={0.38}
           centerXRatio={isDesktop ? 0 : 0.5}

@@ -108,17 +108,6 @@ export function HaloReel({
   const rotation = useMotionValue(0);
   const draggingRef = React.useRef(false);
   const hoverRef = React.useRef(false);
-  // Off screen or in a hidden tab the ring stops turning, so it costs nothing there
-  const inViewRef = React.useRef(true);
-  React.useEffect(() => {
-    const node = stageRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      inViewRef.current = entry?.isIntersecting ?? true;
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   const [size, setSize] = React.useState({ w: 0, h: 0 });
   React.useEffect(() => {
@@ -159,12 +148,7 @@ export function HaloReel({
 
     const tick = () => {
       timer = window.setTimeout(() => {
-        if (
-          draggingRef.current ||
-          (pauseOnHover && hoverRef.current) ||
-          !inViewRef.current ||
-          document.visibilityState === "hidden"
-        ) {
+        if (draggingRef.current || (pauseOnHover && hoverRef.current)) {
           tick();
           return;
         }

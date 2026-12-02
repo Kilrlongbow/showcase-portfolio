@@ -250,16 +250,6 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-cleanup-crow-studio-desktop.png
 - **Status:** Done
 
-## 2.10 · Card feature removed, smoother pages
-- **Area:** Project pages, performance
-- **Feedback:** "Website is too slow. Remove the card feature and clean it up so it's as perfect as before, and faster and seamlessly moving."
-- **Change:** The flash-card wall is removed from Crow Studios, together with its component and data. The page now goes straight from the header to the 15 chapters, with the sticky chapter index on desktop. The questions still appear in the Kauwe Bende chapter's card sheets. On HiccupViews the photo ring is capped at 24 cards instead of up to 64, so far less is redrawn each frame: main-thread work while scrolling dropped from about 1.9 s to about 0.6 s per 4 seconds. The ring also stops turning when it is off screen or the tab is hidden.
-- **Why:** The pages should move smoothly on any machine. The cards cost more than they added.
-- **Files:** `components/ui/flashcard-wall.tsx` (removed), `components/projects/wall-case-study.tsx` (removed), `components/projects/indexed-case-study.tsx` (new, the chapter layout without the wall), `components/projects/reel-case-study.tsx`, `components/ui/halo-reel.tsx`, `app/projects/[slug]/page.tsx`, `data/projects.ts`
-- **Before:** docs/screenshots/after-cleanup-crow-studio-desktop.png
-- **After:** –
-- **Status:** Done
-
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.
