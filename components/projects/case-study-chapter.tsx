@@ -122,7 +122,7 @@ export function CaseStudyChapterSection({
             <figure key={image.src}>
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-lg bg-muted",
+                  "relative overflow-hidden rounded-lg",
                   images.length > 1 ? "aspect-[4/3]" : "aspect-[16/10]",
                 )}
               >
@@ -131,7 +131,7 @@ export function CaseStudyChapterSection({
                   alt={image.alt}
                   fill
                   sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
-                  className={image.fit === "contain" ? "object-contain p-3" : "object-cover"}
+                  className={image.fit === "contain" ? "object-contain p-3 mix-blend-multiply" : "object-cover"}
                 />
               </div>
               {image.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{image.caption}</figcaption>}

@@ -250,6 +250,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-cleanup-crow-studio-desktop.png
 - **Status:** Done
 
+## 2.11 · Card wall restored, images without background frames
+- **Area:** Project pages
+- **Feedback:** "Undo last changes, it's working fine. All images added to the files should not sit on top of another card with a different colour background, make it transparent."
+- **Change:** The removal of the flash-card wall and the cap on the HiccupViews photo ring (the change between 2.9 and this entry, reverted in Git) is undone, so the site is back to entry 2.9. Images no longer sit on a coloured card: the beige frame behind the case-study evidence images, behind the images on the other case studies, and behind the photo-ring cards while they load is removed. Images shown whole (scans, logos, slides, sitemaps, card sheets) are blended with multiply, so their white paper becomes see-through and only the artwork shows on the page. Photos that fill their frame are unchanged.
+- **Why:** The evidence should read as part of the page, not as boxes stacked on top of it.
+- **Files:** `components/projects/case-study-chapter.tsx`, `app/projects/[slug]/page.tsx`, `components/ui/halo-reel.tsx`
+- **Before:** docs/screenshots/after-cleanup-crow-studio-desktop.png
+- **After:** docs/screenshots/after-transparent-crow-studio.png, docs/screenshots/after-transparent-hiccupviews.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

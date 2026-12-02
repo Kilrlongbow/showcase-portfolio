@@ -172,7 +172,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
                 {section.image && (
                   <div
                     className={cn(
-                      "relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted",
+                      "relative aspect-[4/3] w-full overflow-hidden rounded-xl",
                       i % 2 === 1 && "md:order-2",
                     )}
                   >
@@ -182,7 +182,7 @@ async function ProjectContent({ params }: { params: PageProps<"/projects/[slug]"
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
                       unoptimized={section.image.src.endsWith(".svg")}
-                      className={section.image.fit === "contain" ? "object-contain p-3" : "object-cover"}
+                      className={section.image.fit === "contain" ? "object-contain p-3 mix-blend-multiply" : "object-cover"}
                     />
                   </div>
                 )}
