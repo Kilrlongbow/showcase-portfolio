@@ -13,7 +13,7 @@ const disciplineLabel = (id: Project["discipline"]) => disciplines.find((d) => d
  * one link; on hover the image zooms in slightly and the card gets a soft tint.
  */
 export function ProjectTile({ project, className }: { project: Project; className?: string }) {
-  const cover = project.images[0];
+  const cover = project.cover ?? project.images[0];
 
   return (
     <Link

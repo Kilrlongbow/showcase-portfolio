@@ -5,6 +5,8 @@ export interface ProjectImage {
   alt: string;
   /** "contain" shows the whole image (diagrams, screenshots); photos fill the frame by default */
   fit?: "contain";
+  /** Short name shown on the card when the folder fans out */
+  label?: string;
 }
 
 export interface ProjectSection {
@@ -107,6 +109,8 @@ export interface Project {
     stack: string;
     duration: string;
   };
+  /** Wide image for the project card and the home wheel; falls back to the first image */
+  cover?: ProjectImage;
   /** First three are fanned out of the folder */
   images: ProjectImage[];
   sections: ProjectSection[];
@@ -115,10 +119,11 @@ export interface Project {
   draft?: boolean;
 }
 
-const pic = (file: string, alt: string, fit?: "contain"): ProjectImage => ({
+const pic = (file: string, alt: string, fit?: "contain", label?: string): ProjectImage => ({
   src: `/images/projects/${file}`,
   alt,
   ...(fit && { fit }),
+  ...(label && { label }),
 });
 
 const img = (slug: string, n: number, alt: string): ProjectImage => ({
@@ -347,7 +352,7 @@ const crowStudioCaseStudy: CaseStudy = {
   ],
   links: [{ label: "Play Kauwe Bende", href: "https://kauwebende.vercel.app" }],
   wall: {
-    caption: "Flash cards from Kauwe Bende, the conversation game we made for JoinUs, in its four colour categories. Click a card to bring it to the centre.",
+    caption: "Flash cards from Kauwe Bende, the conversation game we made for JoinUs, in its four colour categories.",
     cards: [
       { category: "positive", symbol: "crow", question: "If your life was a meme, what would the caption say?" },
       { category: "reflective", symbol: "feather", question: "What do you wish people understood about you?" },
@@ -596,7 +601,7 @@ const kromStudioCaseStudy: CaseStudy = {
     eyeColor: "#F4F1FF",
     quote: "“You’re safe to pause here. What would help you right now?”",
     caption:
-      "The tone Linked is built around, taken from our research: asking for help should never start with “Tell us what happened”. Move your cursor: someone is looking out for you.",
+      "The tone Linked is built around, taken from our research: asking for help should never start with “Tell us what happened”.",
   },
   chapters: [
     {
@@ -774,12 +779,13 @@ const allProjects: Project[] = [
     summary:
       "An independent project that turned my photography page into a multidisciplinary brand: research, visual identity, interface design and front-end development in one live website.",
     meta: { role: "Designer & developer", stack: "React, TypeScript, Tailwind, Vite", duration: "Spring 2026" },
+    cover: pic("hiccupviews/cover.jpg", "The Hiccupviews website: the handwritten logo inside a ring of photos"),
     caseStudy: hiccupviewsCaseStudy,
     images: [
-      pic("hiccupviews-1.png", "The HiccupViews logo: a handwritten wordmark with an eye", "contain"),
+      pic("hiccupviews/fan-portrait.jpg", "Close portrait of a woman resting her cheek on her hand", undefined, "Portraits"),
+      pic("hiccupviews/fan-event.jpg", "Two friends smiling with drinks at a warmly lit bar", undefined, "Events"),
+      pic("hiccupviews/v2-scroll-hero.jpg", "The Hiccupviews website: the handwritten logo inside a ring of photos", undefined, "The website"),
       pic("hiccupviews-2.jpg", "Hand-drawn wireframes for the HiccupViews website", "contain"),
-      pic("hiccupviews-3.jpg", "HiccupViews event photo of two friends at a party"),
-      pic("hiccupviews-4.jpg", "HiccupViews portrait of a woman looking at her phone"),
     ],
     sections: [
       {
@@ -810,12 +816,13 @@ const allProjects: Project[] = [
     summary:
       "The creative agency five of us built from scratch, and what it made: Kauwe Bende, a conversation card game for the JoinUs Foundation, now playable with its 3D companion app on the web.",
     meta: { role: "Graphic designer, photographer & presenter (team of 5)", stack: "Illustrator, Figma, JavaScript, Three.js, Vite", duration: "Spring 2026" },
+    cover: pic("crow-studio/cover.jpg", "Three phones showing the Kauwe Bende app: the rules, the 3D category cards and a question"),
     caseStudy: crowStudioCaseStudy,
     images: [
+      pic("crow-studio/fan-logo.jpg", "The Crow Studios logo: a bold crow beside the wordmark", undefined, "Crow Studios"),
+      pic("crow-studio/kauwe-live-scene.jpg", "Kauwe Bende app with four 3D category cards in yellow, green, blue and red", undefined, "Kauwe Bende"),
+      pic("crow-studio/kauwe-live-question.jpg", "Kauwe Bende app showing a yellow Positive question", undefined, "Playable game"),
       pic("crow-studio-1.jpg", "Crow Studios brand guide page with the team values and the mascot Crowine", "contain"),
-      pic("crow-studio-2.jpg", "JoinUs game: creating your character", "contain"),
-      pic("crow-studio-3.jpg", "JoinUs game: picking favourite film genres", "contain"),
-      pic("crow-studio-4.jpg", "JoinUs game: drawing a question card", "contain"),
     ],
     sections: [
       {
@@ -858,12 +865,13 @@ const allProjects: Project[] = [
     summary:
       "Linked: for Krom Studio's brief Who Owns the Night?, a live web app and NFC wristband that let someone who feels unsafe on a night out in Eindhoven ask for help in one tap.",
     meta: { role: "Developer & researcher (team of 4)", stack: "JavaScript, Python (Flask), Postgres, Arduino NFC, Vercel", duration: "Sep 2026 – Jan 2027" },
+    cover: pic("krom-studio/cover.jpg", "Three phones showing Linked: the feedback page, the help page with its Ask for help button, and wristband administration"),
     caseStudy: kromStudioCaseStudy,
     images: [
+      pic("krom-studio/live-help.jpg", "Linked help page with a large red Ask for help button", undefined, "Ask for help"),
+      pic("krom-studio/live-wristbands.jpg", "Linked wristband administration: program a wristband, tap to help", undefined, "NFC wristbands"),
+      pic("krom-studio/live-feedback.jpg", "Linked anonymous feedback page with a 1 to 5 rating", undefined, "Feedback"),
       pic("krom-studio-1.jpg", "User journey of Sara asking for help during a night out", "contain"),
-      pic("krom-studio-2.jpg", "Three concept directions for the help screen, with one-tap chosen", "contain"),
-      pic("krom-studio-3.jpg", "Wireframes of the request flow: idle, sent, received and cancelled", "contain"),
-      pic("krom-studio-4.jpg", "Flow diagram of a help request", "contain"),
     ],
     sections: [
       {

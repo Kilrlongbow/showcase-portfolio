@@ -290,6 +290,19 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-krom-studio-top.png, docs/screenshots/after-krom-studio-nfc.png, docs/screenshots/after-krom-studio-mobile.png
 - **Status:** Done (user-testing results to add when available)
 
+## 2.14 · Better covers and folder pop-ups, fewer obvious texts
+- **Area:** Projects overview, home page, About page
+- **Feedback:** "Remove obvious texts like 'Every project in one place. Filter by the kind of work, or browse the same projects as folders on the home page.' And use better cover images and folder image pop-ups to make it more appealing."
+- **Change:**
+  - *Texts:* removed the projects-page intro, the "every project is a folder you can open" lines and the visible "Replace this text with your own story" placeholder on About, the "Click a card…" and "Move your cursor…" instructions in captions, and the "← → to navigate" hint in the image viewer (the arrow keys still work).
+  - *Covers:* projects now have their own wide cover for the project cards and the home wheel. HiccupViews shows the finished site's hero (the logo in a ring of photos). Crow Studios and Krom Studio show three live phone screens fanned on the project's own dark colour: the Kauwe Bende rules, 3D cards and a question; and Linked's feedback, help and wristband pages.
+  - *Folder pop-ups:* each folder now fans out three strong images with short labels. HiccupViews: Portraits, Events, The website. Crow Studios: the logo, Kauwe Bende, Playable game. Krom Studio: Ask for help, NFC wristbands, Feedback. In the image viewer every image is shown whole on a soft blurred copy of itself, so portrait, landscape and phone images all fill the frame without white bands.
+- **Why:** The first things a visitor sees are now the work itself, not instructions or diagrams.
+- **Files:** `data/projects.ts`, `components/projects/project-tile.tsx`, `components/hero.tsx`, `components/animated-folder.tsx`, `components/image-lightbox.tsx`, `app/projects/page.tsx`, `app/about/page.tsx`, new images in `public/images/projects/{hiccupviews,crow-studio,krom-studio}/` (`cover.jpg`, `fan-*.jpg`)
+- **Before:** docs/screenshots/after-grid-projects-desktop.png
+- **After:** docs/screenshots/after-covers-projects-desktop.png, docs/screenshots/after-covers-folder-open-desktop.png, docs/screenshots/after-covers-lightbox-desktop.png
+- **Status:** Done (About page still needs Eugene's own story)
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

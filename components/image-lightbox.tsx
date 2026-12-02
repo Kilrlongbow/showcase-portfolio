@@ -299,15 +299,25 @@ export function ImageLightbox({
               }}
             >
               {projects.map((project, idx) => (
-                // eslint-disable-next-line @next/next/no-img-element -- natural-size image inside a sliding strip
-                <img
+                // Each slide: the image whole, on a blurred copy of itself, so any shape fills the frame
+                <div
                   key={project.id}
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
                   aria-hidden={idx !== internalIndex}
-                  className="w-full h-auto max-h-[70vh] object-contain bg-background flex-shrink-0"
-                  style={{ minWidth: "100%" }}
-                />
+                  className="relative h-[min(70vh,640px)] w-full min-w-0 shrink-0 grow-0 basis-full overflow-hidden bg-space"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- decorative backdrop */}
+                  <img
+                    src={project.image || "/placeholder.svg"}
+                    alt=""
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- natural-size image inside a sliding strip */}
+                  <img
+                    src={project.image || "/placeholder.svg"}
+                    alt={project.title}
+                    className="relative h-full w-full object-contain"
+                  />
+                </div>
               ))}
             </div>
 
@@ -327,15 +337,6 @@ export function ImageLightbox({
                   {currentProject?.title}
                 </h3>
                 <div className="flex items-center gap-3 mt-1">
-                  <p className="hidden sm:block text-sm text-muted-foreground">
-                    <kbd className="px-1.5 py-0.5 mx-0.5 text-xs font-medium bg-muted text-muted-foreground rounded border border-border">
-                      ←
-                    </kbd>
-                    <kbd className="px-1.5 py-0.5 mx-0.5 text-xs font-medium bg-muted text-muted-foreground rounded border border-border">
-                      →
-                    </kbd>{" "}
-                    to navigate
-                  </p>
                   <div className="flex items-center">
                     {projects.map((project, idx) => (
                       <button

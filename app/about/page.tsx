@@ -18,7 +18,6 @@ const skills = [
 const facts = [
   "Studying ICT at Fontys, specialising in frontend",
   "Building with React, TypeScript and Next.js",
-  "Every project on this site is a folder you can open",
 ];
 
 export default function AboutPage() {
@@ -29,12 +28,7 @@ export default function AboutPage() {
         <h1 className="font-heading text-6xl sm:text-7xl">About Me</h1>
         <p className="mt-6 text-lg leading-relaxed">
           I&apos;m Eugene, a frontend developer studying at Fontys ICT. I like turning ambitious visual ideas into
-          interfaces that are fast, accessible and well engineered. This portfolio is built around that idea:
-          every project is a folder you can open.
-        </p>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-          Replace this text with your own story: what got you into frontend, how you work, and what you are
-          looking for next.
+          interfaces that are fast, accessible and well engineered.
         </p>
 
         <h2 className="font-heading mt-12 text-3xl">What I work with</h2>
