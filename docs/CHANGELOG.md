@@ -216,6 +216,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-wall-crow-studio-desktop.png, docs/screenshots/after-wall-crow-studio-chapters.png, docs/screenshots/after-wall-crow-studio-mobile.png
 - **Status:** Done
 
+## 2.7 · Crow Studios name
+- **Area:** Project pages
+- **Feedback:** Eugene asked to use the agency's full name, "Crow Studios".
+- **Change:** The project title is now "Crow Studios" everywhere it is shown: home folder and wheel, projects grid, case-study header, breadcrumb, previous/next and "More projects" cards. The page address stays `/projects/crow-studio`, so existing links keep working. Text quoted from images (early sketches, the brand-guide slide, Eugene's first concept wordmark) still says "Crow Studio", because that is what those images show.
+- **Why:** It matches the name the team chose and uses in the brand guide and logo lockups.
+- **Files:** `data/projects.ts`
+- **Before:** –
+- **After:** –
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

@@ -577,7 +577,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "crow-studio",
-    title: "Crow Studio",
+    title: "Crow Studios",
     color: "#003049",
     ink: "#003049",
     discipline: "interaction",
@@ -587,7 +587,7 @@ const allProjects: Project[] = [
     meta: { role: "Graphic designer, photographer & presenter (team of 5)", stack: "Illustrator, Figma, HTML, CSS, JavaScript", duration: "Spring 2026" },
     caseStudy: crowStudioCaseStudy,
     images: [
-      pic("crow-studio-1.jpg", "Crow Studio brand guide page with the team values and the mascot Crowine", "contain"),
+      pic("crow-studio-1.jpg", "Crow Studios brand guide page with the team values and the mascot Crowine", "contain"),
       pic("crow-studio-2.jpg", "JoinUs game: creating your character", "contain"),
       pic("crow-studio-3.jpg", "JoinUs game: picking favourite film genres", "contain"),
       pic("crow-studio-4.jpg", "JoinUs game: drawing a question card", "contain"),
