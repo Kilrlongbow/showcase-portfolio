@@ -303,6 +303,16 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **After:** docs/screenshots/after-covers-projects-desktop.png, docs/screenshots/after-covers-folder-open-desktop.png, docs/screenshots/after-covers-lightbox-desktop.png
 - **Status:** Done (About page still needs Eugene's own story)
 
+## 2.15 · SmartHome project removed
+- **Area:** Projects
+- **Feedback:** Eugene asked to remove the SmartHome project.
+- **Change:** SmartHome is removed from the site: its folder on the home page, its name in the project wheel, its card on All Projects (the filters now count 3 projects), its case-study page and its four placeholder images. The home page still fills one screen and the wheel repeats the remaining three projects.
+- **Why:** It had no real content yet (placeholder images and "Description coming soon"), so it weakened the three finished case studies.
+- **Files:** `data/projects.ts`, `public/images/projects/smarthome-*.svg` (removed)
+- **Before:** docs/screenshots/after-covers-projects-desktop.png
+- **After:** docs/screenshots/after-no-smarthome-home-desktop.png, docs/screenshots/after-no-smarthome-projects-desktop.png
+- **Status:** Done
+
 ## 2.1 · New "All Projects" page
 - **Area:** Navigation & accessibility
 - **Feedback:** Create a separate page that clearly lists and explains every project in the portfolio. Provide an alternative way to explore projects for users who find the homepage animations difficult to navigate.

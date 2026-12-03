@@ -844,18 +844,6 @@ const allProjects: Project[] = [
     ],
   },
   {
-    slug: "smarthome",
-    title: "SmartHome",
-    color: "#669BBC",
-    ink: "#2F6585",
-    discipline: "interaction",
-    contents: ["Problem", "Research", "Frontend build", "Result"],
-    summary: "TODO(Eugene): one sentence on what SmartHome is and who it is for.",
-    meta: { role: "Frontend developer", stack: "React, REST API", duration: "5 weeks" },
-    images: [1, 2, 3, 4].map((n) => img("smarthome", n, `SmartHome screen ${n}`)),
-    sections: placeholderSections("smarthome"),
-  },
-  {
     slug: "krom-studio",
     title: "Krom Studio",
     color: "#780000",
