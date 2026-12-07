@@ -472,3 +472,13 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **Before:** –
 - **After:** –
 - **Status:** Done
+
+## 1.17 · New home page description
+- **Area:** Home page
+- **Feedback:** Eugene supplied a new personal description for the home page.
+- **Change:** The intro under the roles now reads: "I enjoy exploring what happens when creativity meets technology. Whether I'm designing an interface, building a website or experimenting with interactive experiences, I'm interested in creating things that people can connect with, rather than things that simply look good or function well." It replaces the one-line description in the same spot and style; the layout is unchanged and the page still fits one screen on desktop.
+- **Why:** The new text says what drives the work rather than listing tools, which fits the portfolio's creative concept better.
+- **Files:** `components/hero.tsx`
+- **Before:** docs/screenshots/after-white-nav-home-desktop.png
+- **After:** –
+- **Status:** Done

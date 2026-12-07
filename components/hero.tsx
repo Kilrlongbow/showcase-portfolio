@@ -96,7 +96,9 @@ export function Hero({ projects }: { projects: Project[] }) {
             </p>
             <hr className="my-2 h-0.5 w-12 border-0 bg-flag" />
             <p className="text-sm leading-relaxed text-muted-foreground xl:text-base">
-              I build expressive, accessible web experiences with React, TypeScript and thoughtful interaction design.
+              I enjoy exploring what happens when creativity meets technology. Whether I&apos;m designing an interface,
+              building a website or experimenting with interactive experiences, I&apos;m interested in creating things
+              that people can connect with, rather than things that simply look good or function well.
             </p>
           </div>
         </div>
