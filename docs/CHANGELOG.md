@@ -462,3 +462,13 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **Before:** docs/screenshots/after-home-desktop.png
 - **After:** docs/screenshots/after-white-nav-home-desktop.png
 - **Status:** Done
+
+## 6.3 · Blue hard-hat favicon
+- **Area:** Visual design
+- **Feedback:** Eugene asked for a favicon of the blue helmet he wears in the home page photo.
+- **Change:** Replaced the default Next.js favicon with a blue hard hat drawn in the helmet's colours from the photo (`#1A6FD8` dome, lighter centre ridge, `#0B4FA3` brim). `app/icon.svg` serves modern browsers at any size and `app/favicon.ico` (16, 32 and 48 px, rendered from the same SVG) covers older ones.
+- **Why:** The browser tab now carries the same personal mark as the hero photo instead of the framework's logo.
+- **Files:** `app/icon.svg`, `app/favicon.ico`
+- **Before:** –
+- **After:** –
+- **Status:** Done
