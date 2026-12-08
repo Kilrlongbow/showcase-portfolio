@@ -17,13 +17,28 @@ const barlowCondensed = Barlow_Condensed({
   style: ["italic"],
 });
 
+const SOCIAL_TITLE = "Eugene Chivurayise | Design, Development & Creative Technology";
+const SOCIAL_DESCRIPTION =
+  "A creative mind with a technical foundation, exploring the intersection of design, technology and human experiences.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Eugene Chivurayise · Frontend Developer",
+    default: "Eugene Chivurayise — Creative Developer & Designer",
     template: "%s · Eugene Chivurayise",
   },
   description:
-    "Showcase portfolio of Eugene Chivurayise, a frontend developer building expressive, accessible web experiences.",
+    "Eugene Chivurayise is an ICT and Media student based in the Netherlands, exploring UX/UI design, front-end development, creative technology and interactive digital experiences.",
+  openGraph: {
+    type: "website",
+    siteName: "Eugene Chivurayise",
+    title: SOCIAL_TITLE,
+    description: SOCIAL_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary",
+    title: SOCIAL_TITLE,
+    description: SOCIAL_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

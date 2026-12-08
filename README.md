@@ -1,6 +1,6 @@
 # Showcase Portfolio
 
-Personal portfolio of Eugene Chivurayise, frontend developer.
+Personal portfolio of Eugene Chivurayise, creative developer & designer.
 
 Every project is a folder. A row of coloured folders scrolls sideways without end; the folder in the centre grows and its name lights up in the curved project list beside it. Opening a folder fans out the project's images, and from there you go to the full project page.
 

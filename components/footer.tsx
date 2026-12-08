@@ -5,8 +5,13 @@ export function Footer() {
     <footer className="mt-auto bg-space text-papaya">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-heading text-4xl sm:text-5xl">Let&apos;s build something</p>
-          <p className="mt-2 text-papaya/75">Frontend developer, student at Fontys ICT.</p>
+          <p className="font-heading text-4xl sm:text-5xl">Eugene Chivurayise</p>
+          <p className="mt-2 text-lg font-semibold">A creative mind with a technical foundation.</p>
+          <div className="mt-3 space-y-1 text-papaya/75">
+            <p>Exploring design, technology and the experiences that bring them together.</p>
+            <p>Based in the Netherlands.</p>
+            <p>Open to internships, collaborations and new ideas.</p>
+          </div>
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
           <li>

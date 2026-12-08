@@ -7,6 +7,7 @@ import { RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface FlipPortraitProps {
+  heading: string;
   facts: string[];
   className?: string;
 }
@@ -16,7 +17,7 @@ interface FlipPortraitProps {
  * or Enter to show a few facts on the back. With reduced motion it does not
  * tilt and crossfades between the sides instead of rotating.
  */
-export function FlipPortrait({ facts, className }: FlipPortraitProps) {
+export function FlipPortrait({ heading, facts, className }: FlipPortraitProps) {
   const reduceMotion = useReducedMotion() ?? false;
   const [flipped, setFlipped] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -38,7 +39,7 @@ export function FlipPortrait({ facts, className }: FlipPortraitProps) {
         ref={cardRef}
         type="button"
         aria-pressed={flipped}
-        aria-label={flipped ? "Show my photo" : "Flip the photo to read a few facts about me"}
+        aria-label={flipped ? "Show my photo" : "Get to know the person behind the work: flip the card"}
         onClick={() => setFlipped((f) => !f)}
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setTilt({ x: 0, y: 0 })}
@@ -65,9 +66,17 @@ export function FlipPortrait({ facts, className }: FlipPortraitProps) {
             sizes="(min-width: 768px) 384px, 90vw"
             className="object-contain object-bottom transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
-          <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-space px-3 py-1.5 text-xs font-semibold text-papaya">
-            <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-            Flip me
+          <span className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-2">
+            <span className="block rounded-2xl bg-space/90 px-4 py-2.5 text-papaya">
+              <span className="font-heading block text-2xl leading-none">Eugene Chivurayise</span>
+              <span className="mt-1 block text-xs font-semibold tracking-[0.12em] uppercase text-papaya/80">
+                Creative Developer &amp; Designer
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-papaya px-3 py-1.5 text-xs font-semibold text-space ring-1 ring-border">
+              <RotateCw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Get to know the person behind the work.
+            </span>
           </span>
         </span>
 
@@ -81,10 +90,10 @@ export function FlipPortrait({ facts, className }: FlipPortraitProps) {
           }}
           aria-hidden={!flipped}
         >
-          <span className="font-heading block text-5xl">Hi, I&apos;m Eugene</span>
+          <span className="font-heading block text-4xl leading-none text-balance sm:text-5xl">{heading}</span>
           <span className="mt-6 block space-y-3">
             {facts.map((fact) => (
-              <span key={fact} className="block border-l-4 border-flag pl-3 text-lg leading-snug">
+              <span key={fact} className="block border-l-4 border-flag pl-3 text-base leading-snug sm:text-lg">
                 {fact}
               </span>
             ))}

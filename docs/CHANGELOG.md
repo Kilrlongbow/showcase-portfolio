@@ -482,3 +482,53 @@ Baseline: V1, commit `64acd8f`. Before screenshots: `docs/screenshots/before-*.p
 - **Before:** docs/screenshots/after-white-nav-home-desktop.png
 - **After:** –
 - **Status:** Done
+
+## 3.3 · About page rewritten around the personal story
+- **Area:** About page
+- **Feedback:** Eugene supplied a full personal content revision. The site should present them as a multidisciplinary creative developer and designer ("A creative mind with a technical foundation"), not only a frontend developer.
+- **Change:** The About page now opens with "More than what I create." and a six-paragraph personal introduction, followed by What drives me, What I do (UX/UI Design, Front-end Development, Creative Technology, Visual Storytelling), "From curiosity to creation." (01 Understand, 02 Explore, 03 Create, 04 Reflect & Improve), "There's more to me than what I build.", Skills and capabilities in six groups (Design, Development, Creative Technology, Creative Media, Research & Strategy, Professional Capabilities), and "Always a work in progress." with a Let's Talk link to Contact. Four short statements are placed between sections as pull quotes rather than all ten, so the page does not feel crowded. The two-column layout, the sticky portrait and the existing tile and heading styles are kept.
+- **Why:** The page now tells who Eugene is, how they think and what they can do, in a personal voice, and separates personal identity from technical skills.
+- **Files:** `app/about/page.tsx`
+- **Before:** –
+- **After:** docs/screenshots/personal-about-desktop.png, docs/screenshots/personal-about-mobile.png
+- **Status:** Done
+
+## 3.4 · Profile card text
+- **Area:** About page
+- **Feedback:** Part of the personal content revision. The flipping photo card should stay, with new text on both sides.
+- **Change:** The front shows "Eugene Chivurayise" and "Creative Developer & Designer" on a dark label, and the prompt "Get to know the person behind the work." replaces "Flip me". The back's heading is now "Curious by nature. Creative by choice." with three new lines about Zimbabwe, the Netherlands and Eugene's interests. The heading became a prop. The flip, tilt and reduced-motion behaviour are unchanged.
+- **Why:** The card introduces the person behind the work in the same voice as the rest of the page.
+- **Files:** `components/flip-portrait.tsx`, `app/about/page.tsx`
+- **Before:** –
+- **After:** docs/screenshots/personal-about-flipped-desktop.png
+- **Status:** Done
+
+## 4.3 · Introduction on the All Projects page
+- **Area:** Projects overview
+- **Feedback:** Part of the personal content revision: the "Introduction to my work" text.
+- **Change:** Under the "All Projects" heading, added "A collection of ideas brought to life." and a short paragraph about what the work reflects. The filters, tiles and every project's content are unchanged.
+- **Why:** It gives the collection a personal frame without touching how the projects themselves are presented.
+- **Files:** `app/projects/page.tsx`
+- **Before:** –
+- **After:** docs/screenshots/personal-projects-desktop.png
+- **Status:** Done
+
+## 7.1 · Contact page copy and Let's Talk button
+- **Area:** Contact page
+- **Feedback:** Part of the personal content revision.
+- **Change:** The heading is now "Good things start with a conversation." with four intro paragraphs about internships, collaborations and conversations. A line, "Tell me a little about yourself and what you have in mind.", sits next to a Let's Talk button that opens a new email. There is no form, because the site has no backend. The heading size dropped from 8xl to 7xl to fit the longer text. The Email, GitHub and LinkedIn list is unchanged.
+- **Why:** The page invites contact in a personal way and gives one clear action.
+- **Files:** `app/contact/page.tsx`
+- **Before:** –
+- **After:** docs/screenshots/personal-contact-desktop.png, docs/screenshots/personal-contact-mobile.png
+- **Status:** Done
+
+## 7.2 · Footer, metadata and README
+- **Area:** Site-wide
+- **Feedback:** Part of the personal content revision: the footer text and the website metadata.
+- **Change:** The footer on the inner pages now shows Eugene's name, "A creative mind with a technical foundation." and three short lines (exploring design and technology, based in the Netherlands, open to internships and collaborations). The links and copyright stay. The site title is now "Eugene Chivurayise — Creative Developer & Designer", with a new meta description and Open Graph / Twitter title and description for sharing. The README line was updated to match. The home page, including its slim footer, is unchanged at Eugene's request.
+- **Why:** Search results, shared links and every inner page now carry the same positioning.
+- **Files:** `components/footer.tsx`, `app/layout.tsx`, `README.md`
+- **Before:** –
+- **After:** –
+- **Status:** Done
